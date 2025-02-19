@@ -3,8 +3,8 @@
 ## Group T0xG0y
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
-| John Doe         | 201901010 | ...                |
-| Jane Doe         | 201901011 | ...                |
+| Miguel Caseira   | 202207678 | up202207678@up.pt  |
+| Pedro Santos     | 202205900 | up202205900@up.pt  |
 
 ----
 
