@@ -1,6 +1,6 @@
 # CG 2024/2025
 
-## Group T0xG0y
+## Group T07G04
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
 | Miguel Caseira   | 202207678 | up202207678@up.pt  |
