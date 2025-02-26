@@ -1,1 +1,9 @@
-# [COPY FROM PREVIOUS TP AND ADJUST]
+# CG 2024/2025
+
+## Group T07G04
+
+## TP 2 Notes
+
+- 
+
+![Screenshot 1](screenshots/cg-t07g04-tp1-1.png)
