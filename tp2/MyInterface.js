@@ -18,23 +18,7 @@ export class MyInterface extends CGFinterface {
         this.gui = new dat.GUI();
 
         //Checkbox element in GUI
-        this.gui.add(this.scene, 'displayAxis').name('Display Axis');
-
-        this.gui.add(this.scene, 'displayPinkTriangle').name('Display Pink');
-
-        this.gui.add(this.scene, 'displayRedTriangle').name('Display Red');
-
-        this.gui.add(this.scene, 'displayPurpleTriangle').name('Display Purple');
-
-        this.gui.add(this.scene, 'displayOrangeTriangle').name('Display Orange');
-
-        this.gui.add(this.scene, 'displayBlueTriangle').name('Display Blue');
-
-        this.gui.add(this.scene, 'displayDiamond').name('Display Diamond');
-
-         this.gui.add(this.scene, 'displayTangram').name('Display Tangram');
-
-
+        this.gui.add(this.scene, 'displayTangram').name('Display Tangram');
         
         //Slider element in GUI
         this.gui.add(this.scene, 'scaleFactor', 0.1, 5).name('Scale Factor');

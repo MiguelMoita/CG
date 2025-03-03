@@ -1,10 +1,6 @@
 import { CGFscene, CGFcamera, CGFaxis } from "../lib/CGF.js";
-import { MyDiamond } from "./MyDiamond.js";
-import { MyTriangle } from "./MyTriangle.js"; 
-import { MyParalelogram } from "./MyParallelogram.js";
 import { MyTangram } from "./MyTangram.js";
 import { CGFappearance } from "../lib/CGF.js";
-
 
 /**
  * MyScene
@@ -22,23 +18,14 @@ export class MyScene extends CGFscene {
 
     //Background color
     this.gl.clearColor(0.0, 0.0, 0.0, 1.0);
-
     this.gl.clearDepth(100.0);
     this.gl.enable(this.gl.DEPTH_TEST);
     this.gl.enable(this.gl.CULL_FACE);
     this.gl.depthFunc(this.gl.LEQUAL);
 
-    //Initialize scene objects
     this.axis = new CGFaxis(this);
-    this.diamond = new MyDiamond(this);
-    this.redTriangle = new MyTriangle(this);
-    this.pinkTriangle = new MyTriangle(this);
-    this.purpleTriangle = new MyTriangle(this);
-    this.orangeTriangle = new MyTriangle(this);
-    this.blueTriangle = new MyTriangle(this);
-    this.paralelogram = new MyParalelogram(this);
-
-
+    this.Tangram = new MyTangram(this);
+    
     this.greenMaterial = new CGFappearance(this);
     this.greenMaterial.setAmbient(0.5, 1.0, 0.5, 1.0);
     this.greenMaterial.setDiffuse(0.5, 1.0, 0.5, 1.0);
@@ -85,13 +72,7 @@ export class MyScene extends CGFscene {
 
     //Objects connected to MyInterface
     this.displayAxis = true;
-    this.displayDiamond = true;
-    this.displayPinkTriangle = true;
-    this.displayPurpleTriangle = true;
-    this.displayOrangeTriangle = true;
-    this.displayBlueTriangle = true;
-    this.displayParalelogram = true;
-    this.displayRedTriangle = true;
+    this.displayTangram = true;
     this.scaleFactor = 1;
   }
   initLights() {
@@ -129,71 +110,11 @@ export class MyScene extends CGFscene {
 
     // Draw axis
     if (this.displayAxis) this.axis.display();
-    if (this.displayDiamond) {
-      this.greenMaterial.apply();
+    if (this.displayTangram) {
       this.pushMatrix();
-      this.translate(1,-5,0);
-      this.rotate(Math.PI / 4,0,0,1);
-      this.scale(1/Math.cos(Math.PI/4),1/Math.cos(Math.PI/4),1/Math.cos(Math.PI/4));
-      this.diamond.display();
+      this.Tangram.display();
       this.popMatrix();
     }
-    if (this.displayPurpleTriangle) {
-      this.purpleMaterial.apply();
-      this.pushMatrix();
-      this.translate(1,-3,0);
-      this.purpleTriangle.display();
-      this.popMatrix();
-    }
-
-    if (this.displayPinkTriangle) {
-      this.pinkMaterial.apply();
-      this.pushMatrix();
-      this.translate(2, -2, 0);
-      this.rotate(-Math.PI/4, 0, 0, 1);
-      this.scale(1 / Math.cos(Math.PI / 4), 1 / Math.cos(Math.PI / 4), 1 / Math.cos(Math.PI / 4));
-      this.pinkTriangle.display();
-      this.popMatrix();
-    }
-
-    if (this.displayRedTriangle) {
-      this.redMaterial.apply();
-      this.pushMatrix();
-      this.translate(1, -1, 0);
-      this.rotate(Math.PI*1.5, 0, 0, 1);
-      this.redTriangle.display();
-      this.popMatrix();
-    }
-
-    if (this.displayOrangeTriangle) {
-      this.orangeMaterial.apply();
-      this.pushMatrix();
-      this.translate(1, 2, 0);
-      this.scale(2,2,2);
-      this.orangeTriangle.display();
-      this.popMatrix();
-    }
-
-    if (this.displayBlueTriangle) {
-      this.blueMaterial.apply();
-      this.pushMatrix();
-      this.translate(1, 2, 0);
-      this.rotate(Math.PI, 0, 0, 1);
-      this.scale(2, 2, 2);
-      this.blueTriangle.display();
-      this.popMatrix();
-    }
-
-    if (this.displayParalelogram) {
-      this.yellowMaterial.apply();
-      this.pushMatrix();
-      this.translate(1, 4, 0);
-      this.rotate(Math.PI*0.4,0,0,1);
-      this.paralelogram.display();
-      this.popMatrix();
-    }
-
-    this.setDefaultAppearance();
 
     var sca = [
       this.scaleFactor,

@@ -6,62 +6,73 @@
     export class MyTangram extends CGFobject {
         constructor(scene) {
             super(scene);
-            this.diamond = new MyDiamond(scene);
-            this.triangleSmall1 = new MyTriangle(scene);
-            this.triangleSmall2 = new MyTriangle(scene);
-            this.triangleBig1 = new MyTriangle(scene);
-            this.triangleBig2 = new MyTriangle(scene);
-            this.triangleMedium = new MyTriangle(scene);
-            this.parallelogram = new MyParalelogram(scene);
+        this.diamond = new MyDiamond(scene);
+        this.redTriangle = new MyTriangle(scene);
+        this.purpleTriangle = new MyTriangle(scene);
+        this.pinkTriangle = new MyTriangle(scene);
+        this.orangeTriangle = new MyTriangle(scene);
+        this.blueTriangle = new MyTriangle(scene);
+        this.paralelogram = new MyParalelogram(scene);
+
         }
 
-        display() {
-    // Diamond
+    display() {
+    
     this.scene.pushMatrix();
-    this.scene.translate(1, -5, 0);
+    this.scene.greenMaterial.apply();
+    this.scene.scale(1/Math.cos(Math.PI/4), 1/Math.cos(Math.PI/4), 1/Math.cos(Math.PI/4));
+    this.scene.translate(0.7, -3.5, 0);
     this.scene.rotate(Math.PI / 4, 0, 0, 1);
     this.diamond.display();
     this.scene.popMatrix();
 
-    // Small Triangle 1
+
     this.scene.pushMatrix();
+    this.scene.purpleMaterial.apply();
     this.scene.translate(1, -3, 0);
-    this.triangleSmall1.display();
-    this.scene.popMatrix();
-
-    // Medium Triangle
-    this.scene.pushMatrix();
-    this.scene.translate(2, -2, 0);
-    this.scene.rotate(-Math.PI / 4, 0, 0, 1);
-    this.triangleMedium.display();
-    this.scene.popMatrix();
-
-    this.scene.pushMatrix();
-    this.scene.translate(1, -1, 0);
-    this.scene.rotate(Math.PI * 1.5, 0, 0, 1);
-    this.triangleSmall2.display();
-    this.scene.popMatrix();
-
-   
-    this.scene.pushMatrix();
-    this.scene.translate(1, 2, 0);
-    this.scene.scale(2, 2, 2);
-    this.triangleBig1.display();
+    this.purpleTriangle.display();
     this.scene.popMatrix();
 
     
     this.scene.pushMatrix();
-    this.scene.translate(1, 2, 0);
-    this.scene.rotate(Math.PI, 0, 0, 1);
-    this.scene.scale(2, 2, 2);
-    this.triangleBig2.display();
+    this.scene.pinkMaterial.apply();
+    this.scene.scale(1/Math.cos(Math.PI/4), 1/Math.cos(Math.PI/4), 1/Math.cos(Math.PI/4));
+    this.scene.translate(1.4, -1.4, 0);
+    this.scene.rotate(-Math.PI / 4, 0, 0, 1);
+    this.pinkTriangle.display();
+    this.scene.popMatrix();
+
+
+    this.scene.pushMatrix();
+    this.scene.redMaterial.apply();
+    this.scene.translate(1, -1, 0);
+    this.scene.rotate(Math.PI * 1.5, 0, 0, 1);
+    this.redTriangle.display();
     this.scene.popMatrix();
 
    
     this.scene.pushMatrix();
+    this.scene.orangeMaterial.apply();
+    this.scene.translate(1, 2, 0);
+    this.scene.scale(2, 2, 2);
+    this.orangeTriangle.display();
+    this.scene.popMatrix();
+
+    
+    this.scene.pushMatrix();
+    this.scene.blueMaterial.apply();
+    this.scene.translate(1, 2, 0);
+    this.scene.rotate(Math.PI, 0, 0, 1);
+    this.scene.scale(2, 2, 2);
+    this.blueTriangle.display();
+    this.scene.popMatrix();
+
+   
+    this.scene.pushMatrix();
+    this.scene.yellowMaterial.apply();
     this.scene.translate(1, 4, 0);
     this.scene.rotate(Math.PI * 0.4, 0, 0, 1);
-    this.parallelogram.display();
+    this.paralelogram.display();
     this.scene.popMatrix();
     }
 }
