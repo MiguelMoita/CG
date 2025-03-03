@@ -2,7 +2,9 @@ import { CGFscene, CGFcamera, CGFaxis } from "../lib/CGF.js";
 import { MyDiamond } from "./MyDiamond.js";
 import { MyTriangle } from "./MyTriangle.js"; 
 import { MyParalelogram } from "./MyParallelogram.js";
+import { MyTangram } from "./MyTangram.js";
 import { CGFappearance } from "../lib/CGF.js";
+
 
 /**
  * MyScene

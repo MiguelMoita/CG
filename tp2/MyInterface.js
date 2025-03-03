@@ -32,6 +32,8 @@ export class MyInterface extends CGFinterface {
 
         this.gui.add(this.scene, 'displayDiamond').name('Display Diamond');
 
+         this.gui.add(this.scene, 'displayTangram').name('Display Tangram');
+
 
         
         //Slider element in GUI
