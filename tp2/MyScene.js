@@ -1,5 +1,6 @@
 import { CGFscene, CGFcamera, CGFaxis } from "../lib/CGF.js";
 import { MyTangram } from "./MyTangram.js";
+import {MyUnitCube} from "./MyUnitCube.js"
 import { CGFappearance } from "../lib/CGF.js";
 
 /**
@@ -25,6 +26,7 @@ export class MyScene extends CGFscene {
 
     this.axis = new CGFaxis(this);
     this.Tangram = new MyTangram(this);
+    this.unitCube = new MyUnitCube(this);
     
     this.greenMaterial = new CGFappearance(this);
     this.greenMaterial.setAmbient(0.5, 1.0, 0.5, 1.0);
@@ -68,7 +70,11 @@ export class MyScene extends CGFscene {
     this.yellowMaterial.setSpecular(1.0, 1.0, 0.0, 1.0);
     this.yellowMaterial.setShininess(10.0);
   
-    
+    this.WhiteMaterial = new CGFappearance(this);
+    this.WhiteMaterial.setAmbient(1.0, 1.0, 1.0, 1.0);
+    this.WhiteMaterial.setDiffuse(1.0, 1.0, 1.0, 1.0);
+    this.WhiteMaterial.setSpecular(1.0, 1.0, 1.0, 1.0);
+    this.WhiteMaterial.setShininess(10.0);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
@@ -107,14 +113,10 @@ export class MyScene extends CGFscene {
     // Apply transformations corresponding to the camera position relative to the origin
     this.applyViewMatrix();
 
-
     // Draw axis
     if (this.displayAxis) this.axis.display();
-    if (this.displayTangram) {
-      this.pushMatrix();
-      this.Tangram.display();
-      this.popMatrix();
-    }
+
+    this.setDefaultAppearance();
 
     var sca = [
       this.scaleFactor,
@@ -137,9 +139,21 @@ export class MyScene extends CGFscene {
 
     this.multMatrix(sca);
 
-
-
     // ---- BEGIN Primitive drawing section
+    if (this.displayTangram) {
+      this.pushMatrix();
+      this.translate(0, -0.5, -0.5);
+      this.unitCube.display();
+      this.popMatrix();
+
+
+      this.pushMatrix();
+      this.Tangram.display();
+      this.popMatrix();
+    }
+  
+
+
     // ---- END Primitive drawing section
   }
 }
