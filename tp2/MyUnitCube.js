@@ -56,6 +56,7 @@ export class MyUnitCube extends CGFobject {
     display() {
     this.scene.pushMatrix();
     this.scene.WhiteMaterial.apply();
+    this.scene.scale(8,15,0);
     super.display();
     this.scene.popMatrix();
 }
