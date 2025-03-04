@@ -13,7 +13,6 @@
         this.orangeTriangle = new MyTriangle(scene);
         this.blueTriangle = new MyTriangle(scene);
         this.paralelogram = new MyParalelogram(scene);
-
         }
 
     display() {

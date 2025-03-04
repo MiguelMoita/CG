@@ -54,10 +54,10 @@ export class MyUnitCube extends CGFobject {
     }
 
     display() {
-    this.scene.pushMatrix();
-    this.scene.WhiteMaterial.apply();
-    super.display();
-    this.scene.popMatrix();
-}
+        this.scene.pushMatrix();
+        this.scene.WhiteMaterial.apply();
+        super.display();
+        this.scene.popMatrix();
+    }
 }
 

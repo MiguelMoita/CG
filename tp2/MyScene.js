@@ -1,6 +1,6 @@
 import { CGFscene, CGFcamera, CGFaxis } from "../lib/CGF.js";
 import { MyTangram } from "./MyTangram.js";
-import { MyUnitCube } from "./MyUnitCube.js";
+import { MyUnitCubeQuad } from "./MyUnitCubeQuad.js";
 import { CGFappearance } from "../lib/CGF.js";
 
 /**
@@ -25,8 +25,9 @@ export class MyScene extends CGFscene {
     this.gl.depthFunc(this.gl.LEQUAL);
 
     this.axis = new CGFaxis(this);
-    this.unitCube = new MyUnitCube(this);
+    this.unitCubeQuad = new MyUnitCubeQuad(this);
     this.tangram = new MyTangram(this);
+    
     
     this.greenMaterial = new CGFappearance(this);
     this.greenMaterial.setAmbient(0.3, 1.0, 0.3, 1.0);
@@ -70,16 +71,16 @@ export class MyScene extends CGFscene {
     this.yellowMaterial.setSpecular(1.0, 1.0, 0.0, 1.0);
     this.yellowMaterial.setShininess(10.0);
   
-    this.WhiteMaterial = new CGFappearance(this);
-    this.WhiteMaterial.setAmbient(1.0, 1.0, 1.0, 1.0);
-    this.WhiteMaterial.setDiffuse(1.0, 1.0, 1.0, 1.0);
-    this.WhiteMaterial.setSpecular(1.0, 1.0, 1.0, 1.0);
-    this.WhiteMaterial.setShininess(10.0);
+    this.whiteMaterial = new CGFappearance(this);
+    this.whiteMaterial.setAmbient(1.0, 1.0, 1.0, 1.0);
+    this.whiteMaterial.setDiffuse(1.0, 1.0, 1.0, 1.0);
+    this.whiteMaterial.setSpecular(1.0, 1.0, 1.0, 1.0);
+    this.whiteMaterial.setShininess(10.0);
 
     //Objects connected to MyInterface
     this.displayAxis = true;
     this.displayTangram = true;
-    this.displayUnitCube = true;
+    this.displayUnitCubeQuad = true;
     this.scaleFactor = 1;
   }
   initLights() {
@@ -152,16 +153,14 @@ export class MyScene extends CGFscene {
       this.popMatrix();
     }
     
-    if (this.displayUnitCube) {
-
+    if (this.displayUnitCubeQuad) {
       this.pushMatrix();
       this.translate(1, 0.5, -0.502);
       this.scale(7, 16, 1.);
-      this.unitCube.display();
+      this.unitCubeQuad.display();
       this.popMatrix();
     }
 
-    
     this.popMatrix();
 
     // ---- END Primitive drawing section
