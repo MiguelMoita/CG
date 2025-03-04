@@ -71,6 +71,7 @@
     this.scene.pushMatrix();
     this.scene.yellowMaterial.apply();
     this.scene.translate(1, 4, 0);
+    this.scene.scale(-1, 1, 1);
     this.scene.rotate(Math.PI * 0.4, 0, 0, 1);
     this.paralelogram.display();
     this.scene.popMatrix();

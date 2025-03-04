@@ -1,6 +1,5 @@
 import { CGFscene, CGFcamera, CGFaxis } from "../lib/CGF.js";
 import { MyTangram } from "./MyTangram.js";
-import {MyUnitCube} from "./MyUnitCube.js"
 import { CGFappearance } from "../lib/CGF.js";
 
 /**
@@ -26,12 +25,11 @@ export class MyScene extends CGFscene {
 
     this.axis = new CGFaxis(this);
     this.Tangram = new MyTangram(this);
-    this.unitCube = new MyUnitCube(this);
     
     this.greenMaterial = new CGFappearance(this);
-    this.greenMaterial.setAmbient(0.5, 1.0, 0.5, 1.0);
-    this.greenMaterial.setDiffuse(0.5, 1.0, 0.5, 1.0);
-    this.greenMaterial.setSpecular(0.5, 1.0, 0.5, 1.0);
+    this.greenMaterial.setAmbient(0.3, 1.0, 0.3, 1.0);
+    this.greenMaterial.setDiffuse(0.3, 1.0, 0.3, 1.0);
+    this.greenMaterial.setSpecular(0.3, 1.0, 0.3, 1.0);
     this.greenMaterial.setShininess(10.0);
 
     this.redMaterial = new CGFappearance(this);
@@ -59,9 +57,9 @@ export class MyScene extends CGFscene {
     this.orangeMaterial.setShininess(10.0);
 
     this.blueMaterial = new CGFappearance(this);
-    this.blueMaterial.setAmbient(0.0, 0.0, 1.0, 1.0);
-    this.blueMaterial.setDiffuse(0.0, 0.0, 1.0, 1.0);
-    this.blueMaterial.setSpecular(0.0, 0.0, 1.0, 1.0);
+    this.blueMaterial.setAmbient(0.5, 0.7, 1.0, 1.0);  // Lighter blue
+    this.blueMaterial.setDiffuse(0.5, 0.7, 1.0, 1.0);
+    this.blueMaterial.setSpecular(0.5, 0.7, 1.0, 1.0);
     this.blueMaterial.setShininess(10.0);
 
     this.yellowMaterial = new CGFappearance(this);
@@ -141,12 +139,6 @@ export class MyScene extends CGFscene {
 
     // ---- BEGIN Primitive drawing section
     if (this.displayTangram) {
-      this.pushMatrix();
-      this.translate(0, -0.5, -0.5);
-      this.unitCube.display();
-      this.popMatrix();
-
-
       this.pushMatrix();
       this.Tangram.display();
       this.popMatrix();

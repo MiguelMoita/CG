@@ -6,4 +6,4 @@
 
 - 
 
-![Screenshot 1](screenshots/cg-t07g04-tp1-1.png)
+![Screenshot 1](screenshots/cg-t07g04-tp2-1.png)
