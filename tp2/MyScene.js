@@ -1,5 +1,6 @@
 import { CGFscene, CGFcamera, CGFaxis } from "../lib/CGF.js";
 import { MyTangram } from "./MyTangram.js";
+import { MyUnitCube } from "./MyUnitCube.js";
 import { CGFappearance } from "../lib/CGF.js";
 
 /**
@@ -24,7 +25,8 @@ export class MyScene extends CGFscene {
     this.gl.depthFunc(this.gl.LEQUAL);
 
     this.axis = new CGFaxis(this);
-    this.Tangram = new MyTangram(this);
+    this.unitCube = new MyUnitCube(this);
+    this.tangram = new MyTangram(this);
     
     this.greenMaterial = new CGFappearance(this);
     this.greenMaterial.setAmbient(0.3, 1.0, 0.3, 1.0);
@@ -57,7 +59,7 @@ export class MyScene extends CGFscene {
     this.orangeMaterial.setShininess(10.0);
 
     this.blueMaterial = new CGFappearance(this);
-    this.blueMaterial.setAmbient(0.5, 0.7, 1.0, 1.0);  // Lighter blue
+    this.blueMaterial.setAmbient(0.5, 0.7, 1.0, 1.0); 
     this.blueMaterial.setDiffuse(0.5, 0.7, 1.0, 1.0);
     this.blueMaterial.setSpecular(0.5, 0.7, 1.0, 1.0);
     this.blueMaterial.setShininess(10.0);
@@ -77,6 +79,7 @@ export class MyScene extends CGFscene {
     //Objects connected to MyInterface
     this.displayAxis = true;
     this.displayTangram = true;
+    this.displayUnitCube = true;
     this.scaleFactor = 1;
   }
   initLights() {
@@ -138,13 +141,28 @@ export class MyScene extends CGFscene {
     this.multMatrix(sca);
 
     // ---- BEGIN Primitive drawing section
+
+    this.pushMatrix();
+    this.translate(2.5, 0, 8.5);
+    this.rotate(-Math.PI / 2,1,0, 0);
+
     if (this.displayTangram) {
       this.pushMatrix();
-      this.Tangram.display();
+      this.tangram.display();
       this.popMatrix();
     }
-  
+    
+    if (this.displayUnitCube) {
 
+      this.pushMatrix();
+      this.translate(1, 0.5, -0.502);
+      this.scale(7, 16, 1.);
+      this.unitCube.display();
+      this.popMatrix();
+    }
+
+    
+    this.popMatrix();
 
     // ---- END Primitive drawing section
   }
