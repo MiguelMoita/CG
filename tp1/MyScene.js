@@ -1,7 +1,7 @@
 import { CGFscene, CGFcamera, CGFaxis } from "../lib/CGF.js";
 import { MyDiamond } from "./MyDiamond.js";
 import { MyTriangle } from "./MyTriangle.js"; 
-import { MyParalelogram } from "./MyParallelogram.js";
+import { MyParallelogram } from "./MyParallelogram.js";
 import { MyTriangleBig } from "./MyTriangleBig.js"; 
 import { MyTriangleSmall } from "./MyTriangleSmall.js"; 
 import { CGFappearance } from "../lib/CGF.js";
@@ -32,7 +32,7 @@ export class MyScene extends CGFscene {
     this.axis = new CGFaxis(this);
     this.diamond = new MyDiamond(this);
     this.triangle = new MyTriangle(this);
-    this.paralelogram = new MyParalelogram(this);
+    this.Parallelogram = new MyParallelogram(this);
     this.triangleBig = new MyTriangleBig(this);
     this.triangleSmall = new MyTriangleSmall(this);
 
@@ -71,7 +71,7 @@ export class MyScene extends CGFscene {
     this.displayAxis = true;
     this.displayDiamond = true;
     this.displayTriangle = false;
-    this.displayParalelogram = false;
+    this.displayParallelogram = false;
     this.displayTriangleBig = false;
     this.displayTriangleSmall = false;
     this.scaleFactor = 1;
@@ -119,9 +119,9 @@ export class MyScene extends CGFscene {
       this.pinkMaterial.apply();
       this.triangle.display();
     }
-    if (this.displayParalelogram) {
+    if (this.displayParallelogram) {
       this.yellowMaterial.apply();
-      this.paralelogram.display();
+      this.Parallelogram.display();
     }
     if (this.displayTriangleBig) {
       this.blueMaterial.apply();

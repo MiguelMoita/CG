@@ -1,6 +1,6 @@
     import { CGFobject } from '../lib/CGF.js';
     import { MyDiamond } from './MyDiamond.js';
-    import { MyParalelogram } from './MyParallelogram.js';
+    import { MyParallelogram } from './MyParallelogram.js';
     import { MyTriangle } from './MyTriangle.js';
 
     export class MyTangram extends CGFobject {
@@ -12,7 +12,7 @@
         this.pinkTriangle = new MyTriangle(scene);
         this.orangeTriangle = new MyTriangle(scene);
         this.blueTriangle = new MyTriangle(scene);
-        this.paralelogram = new MyParalelogram(scene);
+        this.Parallelogram = new MyParallelogram(scene);
         }
 
     display() {
@@ -72,7 +72,7 @@
     this.scene.translate(1, 4, 0);
     this.scene.scale(-1, 1, 1);
     this.scene.rotate(Math.PI * 0.4, 0, 0, 1);
-    this.paralelogram.display();
+    this.Parallelogram.display();
     this.scene.popMatrix();
     }
 }
