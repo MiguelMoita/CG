@@ -40,12 +40,12 @@ export class MyScene extends CGFscene {
         this.objectIDs = { 'Plane': 0 , 'Cone': 1, 'Pyramid': 2, 'Tangram': 3, 'Unit Cube' : 4};    
 
         //Other variables connected to MyInterface
-        this.selectedObject = 0;
+        this.selectedObject = 3;
         this.selectedMaterial = 0;
         this.displayAxis = true;
         this.displayNormals = false;
         this.objectComplexity = 0.5;
-        this.scaleFactor = 2.0;
+        this.scaleFactor = 0.4;
 
     }
     initLights() {

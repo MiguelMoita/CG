@@ -27,15 +27,16 @@ export class MyParallelogram extends CGFobject {
 
 		// Indices for front face (CCW winding)
 		this.indices = [
-			0, 2, 1,
-			1, 2, 3,
-			1, 3, 4,
 			3, 4, 5,
+			1, 2, 0,
+			3, 2, 1,
+			4, 3, 1,
 
 			// Indices for back face (CW winding, using duplicated vertices)
-			7, 8, 6,
-			9, 8, 7,
-			10, 9, 7,
+			
+			6, 8, 7,
+			7, 8, 9,
+			7, 9, 10,
 			11, 10, 9
 		];
 

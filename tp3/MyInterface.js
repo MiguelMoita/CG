@@ -43,7 +43,7 @@ export class MyInterface extends CGFinterface {
         f1.add(this.scene.lights[1], 'enabled').name("Enabled");
         var sf1 = f1.addFolder('Light 1 Position');
         sf1.add(this.scene.lights[1].position, '0', -5.0, 5.0).name("X Position");
-        sf1.add(this.scene.lights[1].position, '1', -5.0, 5.0).name("Y Position");
+        sf1.add(this.scene.lights[1].position, '1', -15.0, 15.0).name("Y Position");
         sf1.add(this.scene.lights[1].position, '2', -5.0, 5.0).name("Z Position");
         var sf2 = f1.addFolder('Light 1 Attenuation');
         sf2.add(this.scene.lights[1], 'constant_attenuation', 0.00, 1.00).name("Const. Atten.");
