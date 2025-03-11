@@ -101,8 +101,11 @@ export class MyScene extends CGFscene {
     };
 
     updateObjectComplexity(){
-        this.objects[this.selectedObject].updateBuffers(this.objectComplexity);
+        const obj = this.objects[this.selectedObject];
+        if (obj.updateBuffers)
+            obj.updateBuffers(this.objectComplexity);
     }
+    
 
 
     initMaterials() {
@@ -128,11 +131,11 @@ export class MyScene extends CGFscene {
         this.material3.setShininess(10.0);
 
           // Wood material
-        this.material4 = new CGFappearance(this);
-        this.material4.setAmbient(0.6, 0.4, 0.2, 1.0);  
-        this.material4.setDiffuse(0.4, 0.2, 0.1, 1.0);  
-        this.material4.setSpecular(0.1, 0.05, 0, 1.0);  
-        this.material4.setShininess(5.0);  
+        this.woodMaterial = new CGFappearance(this);
+        this.woodMaterial.setAmbient(0.6, 0.4, 0.2, 1.0);  
+        this.woodMaterial.setDiffuse(0.4, 0.2, 0.1, 1.0);  
+        this.woodMaterial.setSpecular(0.1, 0.05, 0, 1.0);  
+        this.woodMaterial.setShininess(5.0);  
 
 
         // Custom material (can be changed in the interface)
@@ -148,7 +151,7 @@ export class MyScene extends CGFscene {
 
         this.updateCustomMaterial();
 
-        this.materials = [this.material1, this.material2, this.material3, this.material4, this.customMaterial];
+        this.materials = [this.material1, this.material2, this.material3, this.woodMaterial, this.customMaterial];
 
         // Labels and ID's for object selection on MyInterface
         this.materialIDs = {'Red Ambient': 0, 'Red Diffuse': 1, 'Red Specular': 2, 'Wood': 3, 'Custom':4 };

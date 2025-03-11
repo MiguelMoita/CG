@@ -1,9 +1,5 @@
 import {CGFobject} from '../lib/CGF.js';
-/**
- * MyDiamond
- * @constructor
- * @param scene - Reference to MyScene object
- */
+
 export class MyParallelogram extends CGFobject {
 	constructor(scene) {
 		super(scene);
@@ -12,39 +8,57 @@ export class MyParallelogram extends CGFobject {
 	
 	initBuffers() {
 		this.vertices = [
-			0, 0, 0,	//0
-			1, 1, 0,	//1
-			1, 0, 0,    //2
-            2, 0, 0,    //3
-            2, 1, 0,    //4
-            3, 1, 0,    //5    
+			// Front face vertices
+			0, 0, 0,	// 0
+			1, 1, 0,	// 1
+			1, 0, 0,	// 2
+			2, 0, 0,	// 3
+			2, 1, 0,	// 4
+			3, 1, 0,	// 5
+
+			// Back face vertices (duplicated)
+			0, 0, 0,	// 6
+			1, 1, 0,	// 7
+			1, 0, 0,	// 8
+			2, 0, 0,	// 9
+			2, 1, 0,	// 10
+			3, 1, 0,    // 11
 		];
 
-		//Counter-clockwise reference of vertices
+		// Indices for front face (CCW winding)
 		this.indices = [
 			0, 2, 1,
-            1, 2, 3,
-            1, 3, 4,
-            3, 5, 4,
-            0, 1, 2,
-            1, 3, 2,
-            1, 4, 3,
-            3, 4, 5,
+			1, 2, 3,
+			1, 3, 4,
+			3, 4, 5,
+
+			// Indices for back face (CW winding, using duplicated vertices)
+			7, 8, 6,
+			9, 8, 7,
+			10, 9, 7,
+			11, 10, 9
 		];
 
+		// Normals — front: +Z, back: -Z
 		this.normals = [
-			0, 0, 1,
-			0, 0, 1,
-			0, 0, 1,
-			0, 0, -1,
-			0, 0, -1,
-		]
+			// Front normals
+			0, 0, 1,	// 0
+			0, 0, 1,	// 1
+			0, 0, 1,	// 2
+			0, 0, 1,	// 3
+			0, 0, 1,	// 4
+			0, 0, 1,	// 5
 
-		//The defined indices (and corresponding vertices)
-		//will be read in groups of three to draw triangles
+			// Back normals
+			0, 0, -1,	// 6
+			0, 0, -1,	// 7
+			0, 0, -1,	// 8
+			0, 0, -1,	// 9
+			0, 0, -1,	// 10
+			0, 0, -1,	// 11
+		];
+
 		this.primitiveType = this.scene.gl.TRIANGLES;
-
 		this.initGLBuffers();
 	}
 }
-
