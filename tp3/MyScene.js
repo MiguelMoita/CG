@@ -5,6 +5,7 @@ import { MyPlane } from "./MyPlane.js";
 import { MyTangram } from "./MyTangram.js";
 import { MyUnitCube } from "./MyUnitCube.js";
 import { MyPrism } from "./MyPrism.js";
+import { MyCilinder } from "./MyCilinder.js";
 
 /**
 * MyScene
@@ -36,13 +37,14 @@ export class MyScene extends CGFscene {
         this.tangram = new MyTangram(this);
         this.unitCube = new MyUnitCube(this);
         this.prism = new MyPrism(this, 8, 20);
-        this.objects = [this.plane, this.cone, this.pyramid, this.tangram, this.unitCube, this.prism];          
+        this.cilinder = new MyCilinder(this, 8, 20);
+        this.objects = [this.plane, this.cone, this.pyramid, this.tangram, this.unitCube, this.prism, this.cilinder];          
 
         // Labels and ID's for object selection on MyInterface
-        this.objectIDs = { 'Plane': 0 , 'Cone': 1, 'Pyramid': 2, 'Tangram': 3, 'Unit Cube' : 4, 'Prism': 5};    
+        this.objectIDs = { 'Plane': 0 , 'Cone': 1, 'Pyramid': 2, 'Tangram': 3, 'Unit Cube' : 4, 'Prism': 5, 'Cilinder': 6};    
 
         //Other variables connected to MyInterface
-        this.selectedObject = 5;
+        this.selectedObject = 6;
         this.selectedMaterial = 0;
         this.displayAxis = true;
         this.displayNormals = false;
