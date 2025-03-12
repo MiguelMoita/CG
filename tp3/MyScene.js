@@ -35,7 +35,7 @@ export class MyScene extends CGFscene {
         this.pyramid = new MyPyramid(this, 3, 1);
         this.tangram = new MyTangram(this);
         this.unitCube = new MyUnitCube(this);
-        this.prism = new MyPrism(this, 3, 5);
+        this.prism = new MyPrism(this, 8, 20);
         this.objects = [this.plane, this.cone, this.pyramid, this.tangram, this.unitCube, this.prism];          
 
         // Labels and ID's for object selection on MyInterface
@@ -182,6 +182,7 @@ export class MyScene extends CGFscene {
 
         this.pushMatrix();
         this.scale(this.scaleFactor,this.scaleFactor,this.scaleFactor);
+        this.rotate(Math.PI/2, -1, 0, 0);
 
         
         
