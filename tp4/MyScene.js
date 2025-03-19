@@ -1,5 +1,6 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
 import { MyQuad } from "./MyQuad.js";
+import { MyTangram } from "./MyTangram.js";
 
 /**
  * MyScene
@@ -27,6 +28,7 @@ export class MyScene extends CGFscene {
         //Initialize scene objects
         this.axis = new CGFaxis(this);
         this.quad = new MyQuad(this);
+        this.tangram = new MyTangram(this);
 
         //------ Applied Material
         this.quadMaterial = new CGFappearance(this);
@@ -36,6 +38,14 @@ export class MyScene extends CGFscene {
         this.quadMaterial.setShininess(10.0);
         this.quadMaterial.loadTexture('images/default.png');
         this.quadMaterial.setTextureWrap('REPEAT', 'REPEAT');
+
+        this.diamondMaterial = new CGFappearance(this);
+        this.diamondMaterial.setAmbient(0.1, 0.1, 0.1, 1);
+        this.diamondMaterial.setDiffuse(0.9, 0.9, 0.9, 1);
+        this.diamondMaterial.setSpecular(0.1, 0.1, 0.1, 1);
+        this.diamondMaterial.setShininess(10.0);
+        this.diamondMaterial.loadTexture('images/tangram.png');
+        this.diamondMaterial.setTextureWrap('REPEAT', 'REPEAT');
         //------
 
         //------ Textures
@@ -48,7 +58,8 @@ export class MyScene extends CGFscene {
         this.displayAxis = true;
         this.scaleFactor = 5;
         this.selectedTexture = -1;
-        this.displayQuad = true;       
+        this.displayQuad = false;  
+        this.displayTangram = true;      
         this.wrapS = 0;
         this.wrapT = 0;
 
@@ -119,6 +130,13 @@ export class MyScene extends CGFscene {
         if (this.displayQuad) {
             this.quadMaterial.apply();
             this.quad.display();
+        }
+
+        if (this.displayTangram) {
+            this.pushMatrix();
+            this.scale(1/8, 1/8, 1/8);
+            this.tangram.display();
+            this.popMatrix();
         }
         // Default texture filtering in WebCGF is LINEAR. 
         // Uncomment next line for NEAREST when magnifying, or 

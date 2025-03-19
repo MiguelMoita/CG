@@ -59,6 +59,22 @@ export class MyParallelogram extends CGFobject {
 			0, 0, -1,	// 11
 		];
 
+		this.texCoords = [
+			0.25, 0.75,  // 0
+			0.5,  0.5,   // 1
+			0.5,  0.75,  // 2
+			0.75, 0.75,  // 3
+			0.75, 0.5,   // 4
+			1.0,  0.5,    // 5
+
+			0.25, 0.75,  // 6
+			0.5,  0.5,   // 7
+			0.5,  0.75,  // 8
+			0.75, 0.75,  // 9
+			0.75, 0.5,   // 10
+			1.0,  0.5    // 11
+		];
+
 		this.primitiveType = this.scene.gl.TRIANGLES;
 		this.initGLBuffers();
 	}

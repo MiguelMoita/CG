@@ -66,7 +66,7 @@ export class MyTangram extends CGFobject {
     display() {
 
     this.scene.pushMatrix();
-    this.greenMaterial.apply();
+    this.scene.diamondMaterial.apply();
     this.scene.scale(1/Math.cos(Math.PI/4), 1/Math.cos(Math.PI/4), 1/Math.cos(Math.PI/4));
     this.scene.translate(0.7, -3.5, 0);
     this.scene.rotate(Math.PI / 4, 0, 0, 1);
@@ -116,7 +116,7 @@ export class MyTangram extends CGFobject {
 
 
     this.scene.pushMatrix();
-    this.scene.customMaterial.apply();
+    this.yellowMaterial.apply();
     this.scene.translate(1, 4, 0);
     this.scene.scale(-1, 1, 1);
     this.scene.rotate(Math.PI * 0.4, 0, 0, 1);
