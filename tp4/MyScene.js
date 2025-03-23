@@ -1,6 +1,7 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
 import { MyQuad } from "./MyQuad.js";
 import { MyTangram } from "./MyTangram.js";
+import { MyUnitCubeQuad } from "./MyUnitCubeQuad.js";
 
 /**
  * MyScene
@@ -29,6 +30,33 @@ export class MyScene extends CGFscene {
         this.axis = new CGFaxis(this);
         this.quad = new MyQuad(this);
         this.tangram = new MyTangram(this);
+
+        // Now create an appearance and apply the texture
+        this.mineTop = new CGFappearance(this);
+        this.mineTop.setAmbient(0.8, 0.8, 0.8, 1);
+        this.mineTop.setDiffuse(0.9, 0.9, 0.9, 1);
+        this.mineTop.setSpecular(0.1, 0.1, 0.1, 1);
+        this.mineTop.setShininess(10.0);
+        this.mineTop.loadTexture('images/mineTop.png');
+        this.mineTop.setTextureWrap('REPEAT', 'REPEAT');
+
+        this.mineSide = new CGFappearance(this);
+        this.mineSide.setAmbient(0.8, 0.8, 0.8, 1);
+        this.mineSide.setDiffuse(0.9, 0.9, 0.9, 1);
+        this.mineSide.setSpecular(0.1, 0.1, 0.1, 1);
+        this.mineSide.setShininess(10.0);
+        this.mineSide.loadTexture('images/mineSide.png');
+        this.mineSide.setTextureWrap('REPEAT', 'REPEAT');
+
+        this.mineBottom = new CGFappearance(this);
+        this.mineBottom.setAmbient(0.8, 0.8, 0.8, 1);
+        this.mineBottom.setDiffuse(0.9, 0.9, 0.9, 1);
+        this.mineBottom.setSpecular(0.1, 0.1, 0.1, 1);
+        this.mineBottom.setShininess(10.0);
+        this.mineBottom.loadTexture('images/mineBottom.png');
+        this.mineBottom.setTextureWrap('REPEAT', 'REPEAT');
+
+        this.cube = new MyUnitCubeQuad(this, this.mineTop, this.mineSide, this.mineSide, this.mineSide, this.mineSide, this.mineBottom);
 
         //------ Applied Material
         this.quadMaterial = new CGFappearance(this);
@@ -59,7 +87,8 @@ export class MyScene extends CGFscene {
         this.scaleFactor = 5;
         this.selectedTexture = -1;
         this.displayQuad = false;  
-        this.displayTangram = true;      
+        this.displayTangram = false;
+        this.displayCube = true;      
         this.wrapS = 0;
         this.wrapT = 0;
 
@@ -138,11 +167,13 @@ export class MyScene extends CGFscene {
             this.tangram.display();
             this.popMatrix();
         }
+        if (this.displayCube) {
+            this.cube.display();
+        }
         // Default texture filtering in WebCGF is LINEAR. 
         // Uncomment next line for NEAREST when magnifying, or 
         // add a checkbox in the GUI to alternate in real time
         
-        // this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.NEAREST);
 
 
         // ---- END Primitive drawing section
