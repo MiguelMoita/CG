@@ -25,9 +25,9 @@ export class ShaderScene extends CGFscene {
 		this.appearance = null;
 
 		// initial configuration of interface
-		this.selectedObject = 0;
+		this.selectedObject = 1;
 		this.wireframe = false;
-		this.selectedExampleShader = 0;
+		this.selectedExampleShader = 11;
 		this.showShaderCode = false;
 
 		this.scaleFactor = 16.0;
@@ -71,11 +71,11 @@ export class ShaderScene extends CGFscene {
 		this.appearance.setSpecular(0.0, 0.0, 0.0, 1);
 		this.appearance.setShininess(120);
 
-		this.texture = new CGFtexture(this, "textures/texture.jpg");
+		this.texture = new CGFtexture(this, "textures/waterTex.jpg");
 		this.appearance.setTexture(this.texture);
 		this.appearance.setTextureWrap('REPEAT', 'REPEAT');
 
-		this.texture2 = new CGFtexture(this, "textures/FEUP.jpg");
+		this.texture2 = new CGFtexture(this, "textures/waterMap.jpg");
 
 		// shaders initialization
 
@@ -90,7 +90,8 @@ export class ShaderScene extends CGFscene {
 			new CGFshader(this.gl, "shaders/texture1.vert", "shaders/sepia.frag"),
 			new CGFshader(this.gl, "shaders/texture1.vert", "shaders/convolution.frag"),
 			new CGFshader(this.gl, "shaders/flat.vert", "shaders/yellowblue.frag"),
-			new CGFshader(this.gl, "shaders/texture1.vert", "shaders/fragment.frag")
+			new CGFshader(this.gl, "shaders/texture1.vert", "shaders/fragment.frag"),
+			new CGFshader(this.gl, "shaders/water.vert", "shaders/water.frag")
 		];
 
 		// additional texture will have to be bound to texture unit 1 later, when using the shader, with "this.texture2.bind(1);"
@@ -113,7 +114,8 @@ export class ShaderScene extends CGFscene {
 			'Sepia': 7,
 			'Convolution': 8,
 			'Yellow-Blue': 9,
-			'Fragment': 10
+			'Fragment': 10,
+			'Water': 11
 		};
 
 		// shader code panels references
@@ -193,12 +195,13 @@ export class ShaderScene extends CGFscene {
 
 	// called periodically (as per setUpdatePeriod() in init())
 	update(t) {
-		// only shader 6 is using time factor
-		if (this.selectedExampleShader == 6)
-			// Dividing the time by 100 "slows down" the variation (i.e. in 100 ms timeFactor increases 1 unit).
-			// Doing the modulus (%) by 100 makes the timeFactor loop between 0 and 99
-			// ( so the loop period of timeFactor is 100 times 100 ms = 10s ; the actual animation loop depends on how timeFactor is used in the shader )
-			this.testShaders[6].setUniformsValues({ timeFactor: t / 100 % 100 });
+			// Update animation for both shader 6 and shader 11
+			if (this.selectedExampleShader == 6) {
+				this.testShaders[6].setUniformsValues({ timeFactor: t / 100 % 100 });
+			} 
+			else if (this.selectedExampleShader == 11) {
+				this.testShaders[11].setUniformsValues({ timeFactor: t / 100 % 10000 });
+			}
 	}
 
 	// main display function
