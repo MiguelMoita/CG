@@ -1,5 +1,6 @@
-import { CGFscene, CGFcamera, CGFaxis } from "../lib/CGF.js";
+import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
 import { MyPlane } from "./MyPlane.js";
+import { MySphere } from "./MySphere.js";
 
 /**
  * MyScene
@@ -30,22 +31,31 @@ export class MyScene extends CGFscene {
     //Initialize scene objects
     this.axis = new CGFaxis(this, 20, 1);
     this.plane = new MyPlane(this, 64);
+    this.sphere = new MySphere(this, 20, 20);
+
+    // Create earth texture
+    this.earthTexture = new CGFtexture(this, "textures/earth.jpg");
+    
+    // Create material for the sphere
+    this.earthMaterial = new CGFappearance(this);
+    this.earthMaterial.setAmbient(0.1, 0.1, 0.1, 1);
+    this.earthMaterial.setDiffuse(0.9, 0.9, 0.9, 1);
+    this.earthMaterial.setSpecular(0.1, 0.1, 0.1, 1);
+    this.earthMaterial.setShininess(10.0);
+    this.earthMaterial.setTexture(this.earthTexture);
   }
+  
   initLights() {
     this.lights[0].setPosition(200, 200, 200, 1);
     this.lights[0].setDiffuse(1.0, 1.0, 1.0, 1.0);
     this.lights[0].enable();
     this.lights[0].update();
   }
+  
   initCameras() {
-    this.camera = new CGFcamera(
-      0.4,
-      0.1,
-      1000,
-      vec3.fromValues(200, 200, 200),
-      vec3.fromValues(0, 0, 0)
-    );
+    this.camera = new CGFcamera(0.4, 0.1, 1000, vec3.fromValues(100, 100, 100), vec3.fromValues(0, 0, 0));
   }
+  
   checkKeys() {
     var text = "Keys pressed: ";
     var keysPressed = false;
@@ -90,8 +100,14 @@ export class MyScene extends CGFscene {
 
     this.setDefaultAppearance();
 
-    this.scale(400, 1, 400);
+
+
+    
+    this.pushMatrix();
+    this.scale(10, 10, 10);
     this.rotate(-Math.PI / 2, 1, 0, 0);
-    this.plane.display();
+    this.earthMaterial.apply();
+    this.sphere.display();
+    this.popMatrix();
   }
 }
