@@ -1,6 +1,6 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
+import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
-import { MySphere } from "./MySphere.js";
 
 /**
  * MyScene
@@ -31,18 +31,10 @@ export class MyScene extends CGFscene {
     //Initialize scene objects
     this.axis = new CGFaxis(this, 20, 1);
     this.plane = new MyPlane(this, 64);
-    this.sphere = new MySphere(this, 20, 20);
 
-    // Create earth texture
-    this.earthTexture = new CGFtexture(this, "textures/earth.jpg");
-    
-    // Create material for the sphere
-    this.earthMaterial = new CGFappearance(this);
-    this.earthMaterial.setAmbient(0.1, 0.1, 0.1, 1);
-    this.earthMaterial.setDiffuse(0.9, 0.9, 0.9, 1);
-    this.earthMaterial.setSpecular(0.1, 0.1, 0.1, 1);
-    this.earthMaterial.setShininess(10.0);
-    this.earthMaterial.setTexture(this.earthTexture);
+    // Create earth texture and panorama
+    this.earthTexture = new CGFtexture(this, "textures/background.jpg");
+    this.panorama = new MyPanorama(this, this.earthTexture);
   }
   
   initLights() {
@@ -100,14 +92,6 @@ export class MyScene extends CGFscene {
 
     this.setDefaultAppearance();
 
-
-
-    
-    this.pushMatrix();
-    this.scale(10, 10, 10);
-    this.rotate(-Math.PI / 2, 1, 0, 0);
-    this.earthMaterial.apply();
-    this.sphere.display();
-    this.popMatrix();
+    this.panorama.display();
   }
 }

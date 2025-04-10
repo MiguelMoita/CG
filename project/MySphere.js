@@ -20,8 +20,8 @@ export class MySphere extends CGFobject {
 
         // Add top pole first
         this.vertices.push(0, 0, 1);
-        // Normal pointing outward for exterior viewing
-        this.normals.push(0, 0, 1);
+        // Invert normal for inside viewing
+        this.normals.push(0, 0, -1);
         this.texCoords.push(0.5, 0);
         
         // Generate vertices and normals (excluding poles)
@@ -44,31 +44,31 @@ export class MySphere extends CGFobject {
                 const u = slice / this.slices;
 
                 this.vertices.push(x, y, z);
-                // Normal pointing outward for exterior viewing
-                this.normals.push(x, y, z);
+                // Invert normals for inside viewing
+                this.normals.push(-x, -y, -z);
                 this.texCoords.push(u, v);
             }
         }
         
         // Add bottom pole last
         this.vertices.push(0, 0, -1);
-        // Normal pointing outward for exterior viewing
-        this.normals.push(0, 0, -1);
+        // Invert normal for inside viewing
+        this.normals.push(0, 0, 1);
         this.texCoords.push(0.5, 1);
         
         const topPoleIndex = 0;
         const bottomPoleIndex = this.vertices.length / 3 - 1;
         
-        // Create triangles connecting to top pole
+        // Create triangles connecting to top pole - clockwise winding for inside viewing
         for (let slice = 0; slice < this.slices; slice++) {
             this.indices.push(
                 topPoleIndex,
-                slice + 1,
-                ((slice + 1) % this.slices) + 1
+                ((slice + 1) % this.slices) + 1,
+                slice + 1
             );
         }
         
-        // Create triangles for the body of the sphere
+        // Create triangles for the body of the sphere - clockwise winding for inside viewing
         for (let stack = 0; stack < totalStacks - 2; stack++) {
             const firstIndexInStack = 1 + stack * (this.slices + 1);
             
@@ -78,13 +78,13 @@ export class MySphere extends CGFobject {
                 const nextRow = current + this.slices + 1;
                 const nextRowNext = nextRow + 1;
                 
-                // Two triangles per quad - counter-clockwise winding
-                this.indices.push(current, nextRow, next);
-                this.indices.push(next, nextRow, nextRowNext);
+                // Two triangles per quad - clockwise winding for inside view
+                this.indices.push(current, next, nextRow);
+                this.indices.push(next, nextRowNext, nextRow);
             }
         }
         
-        // Create triangles connecting to bottom pole
+        // Create triangles connecting to bottom pole - clockwise winding for inside viewing
         const firstIndexInLastStack = 1 + (totalStacks - 2) * (this.slices + 1);
         
         for (let slice = 0; slice < this.slices; slice++) {
@@ -93,8 +93,8 @@ export class MySphere extends CGFobject {
             
             this.indices.push(
                 current,
-                bottomPoleIndex,
-                next
+                next,
+                bottomPoleIndex
             );
         }
         
