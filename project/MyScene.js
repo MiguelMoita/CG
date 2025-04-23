@@ -1,4 +1,5 @@
 import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/CGF.js";
+import { MyBuilding } from "./MyBuilding.js";
 import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
 
@@ -33,8 +34,12 @@ export class MyScene extends CGFscene {
     this.plane = new MyPlane(this, 64);
 
     // Create earth texture and panorama
+
+    this.windowTexture = new CGFtexture(this, "textures/window.jpg");
     this.earthTexture = new CGFtexture(this, "textures/background.jpg");
+    this.ground = new MyPlane(this);
     this.panorama = new MyPanorama(this, this.earthTexture);
+    this.building = new MyBuilding(this, 15, 6, 2, this.windowTexture, [0.5, 0.5, 0.5, 1]);
   }
   
   initLights() {
@@ -92,6 +97,13 @@ export class MyScene extends CGFscene {
 
     this.setDefaultAppearance();
 
+    this.pushMatrix();
+    this.rotate(Math.PI / 2, 1,0,0);
+    this.ground.display();
+
+    this.popMatrix();
     this.panorama.display();
+    
+    this.building.display();
   }
 }
