@@ -107,12 +107,28 @@ export class MyUnitCube extends CGFobject {
             -1,  0,  0,
             -1,  0,  0
         ];
+
+        this.texCoords = [
+            // Front face
+            0, 1,  1, 1,  0, 0,  1, 0,
+            // Back face
+            0, 1,  1, 1,  0, 0,  1, 0,
+            // Top face
+            0, 1,  1, 1,  0, 0,  1, 0,
+            // Bottom face
+            0, 1,  1, 1,  0, 0,  1, 0,
+            // Right face
+            0, 1,  1, 1,  0, 0,  1, 0,
+            // Left face
+            0, 1,  1, 1,  0, 0,  1, 0
+        ];
         
         //The defined indices (and corresponding vertices)
         //will be read in groups of three to draw triangles
         this.primitiveType = this.scene.gl.TRIANGLES;
 
         this.initGLBuffers();
+        this.updateTexCoordsGLBuffers();
 
     }
 
