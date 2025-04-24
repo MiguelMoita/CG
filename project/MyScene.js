@@ -2,6 +2,7 @@ import { CGFscene, CGFcamera, CGFaxis, CGFappearance, CGFtexture } from "../lib/
 import { MyBuilding } from "./MyBuilding.js";
 import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
+import { MyGround } from "./MyGround.js";
 
 /**
  * MyScene
@@ -37,7 +38,8 @@ export class MyScene extends CGFscene {
 
     this.windowTexture = new CGFtexture(this, "textures/window.jpg");
     this.earthTexture = new CGFtexture(this, "textures/background.jpg");
-    this.ground = new MyPlane(this);
+    this.groundTexture = new CGFtexture(this, "textures/ground.jpg");
+    this.ground = new MyGround(this, this.groundTexture);
     this.panorama = new MyPanorama(this, this.earthTexture);
     this.building = new MyBuilding(this, 15, 6, 2, this.windowTexture, [0.5, 0.5, 0.5, 1]);
   }
@@ -93,15 +95,11 @@ export class MyScene extends CGFscene {
     this.applyViewMatrix();
 
     // Draw axis
-    this.axis.display();
 
     this.setDefaultAppearance();
 
-    this.pushMatrix();
-    this.rotate(Math.PI / 2, 1,0,0);
     this.ground.display();
 
-    this.popMatrix();
     this.panorama.display();
     
     this.building.display();

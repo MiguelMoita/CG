@@ -108,19 +108,43 @@ export class MyUnitCube extends CGFobject {
             -1,  0,  0
         ];
 
+        // In MyUnitCube.js initBuffers() method - add texture coordinates:
         this.texCoords = [
             // Front face
-            0, 1,  1, 1,  0, 0,  1, 0,
+            0.0, 1.0,
+            1.0, 1.0,
+            0.0, 0.0,
+            1.0, 0.0,
+            
             // Back face
-            0, 1,  1, 1,  0, 0,  1, 0,
+            0.0, 1.0,
+            1.0, 1.0,
+            0.0, 0.0,
+            1.0, 0.0,
+            
             // Top face
-            0, 1,  1, 1,  0, 0,  1, 0,
+            -5.0, 5.0,
+            5.0, 5.0,
+            -5.0, -5.0,
+            5.0, -5.0,
+            
             // Bottom face
-            0, 1,  1, 1,  0, 0,  1, 0,
+            0.0, 1.0,
+            1.0, 1.0,
+            0.0, 0.0,
+            1.0, 0.0,
+            
             // Right face
-            0, 1,  1, 1,  0, 0,  1, 0,
+            0.0, 1.0,
+            1.0, 1.0,
+            0.0, 0.0,
+            1.0, 0.0,
+            
             // Left face
-            0, 1,  1, 1,  0, 0,  1, 0
+            0.0, 1.0,
+            1.0, 1.0,
+            0.0, 0.0,
+            1.0, 0.0
         ];
         
         //The defined indices (and corresponding vertices)
