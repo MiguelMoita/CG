@@ -11,10 +11,9 @@ export class MyGround extends CGFobject {
 
 		// Create a material for the building
 		this.material = new CGFappearance(scene);
-		this.material.setAmbient(0.7, 0.7, 0.7, 1.0); // Moderate ambient light
+		this.material.setAmbient(0.2, 0.2, 0.2, 1.0); // Moderate ambient light
 		this.material.setDiffuse(0.7, 0.7, 0.7, 0.7);
 		this.material.setSpecular(0.1, 0.1, 0.1, 1.0);
-		this.material.setShininess(10.0);
 
         this.material.setTexture(floorTexture);
 		this.material.setTextureWrap('REPEAT', 'REPEAT');

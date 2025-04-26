@@ -45,10 +45,20 @@ export class MyScene extends CGFscene {
   }
   
   initLights() {
-    this.lights[0].setPosition(200, 200, 200, 1);
+    this.lights[0].setPosition(50, 50, 50, 1);
     this.lights[0].setDiffuse(1.0, 1.0, 1.0, 1.0);
     this.lights[0].enable();
     this.lights[0].update();
+
+    this.lights[1].setPosition(-30, 20, 60, 1);
+    this.lights[1].setDiffuse(1.0, 1.0, 1.0, 1.0);
+    this.lights[1].enable();
+    this.lights[1].update();
+
+    this.lights[2].setPosition(10, -20, 20, 1);
+    this.lights[2].setDiffuse(1.0, 1.0, 1.0, 1.0);
+    this.lights[2].enable();
+    this.lights[2].update();
   }
   
   initCameras() {
@@ -101,7 +111,7 @@ export class MyScene extends CGFscene {
     this.ground.display();
 
     this.panorama.display();
-    
+
     this.building.display();
   }
 }
