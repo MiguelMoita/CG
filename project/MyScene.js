@@ -3,6 +3,8 @@ import { MyBuilding } from "./MyBuilding.js";
 import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
 import { MyGround } from "./MyGround.js";
+import { MyTree } from "./MyTree.js";
+
 
 /**
  * MyScene
@@ -42,6 +44,29 @@ export class MyScene extends CGFscene {
     this.ground = new MyGround(this, this.groundTexture);
     this.panorama = new MyPanorama(this, this.earthTexture);
     this.building = new MyBuilding(this, 15, 6, 2, this.windowTexture, [0.5, 0.5, 0.5, 1]);
+
+    this.trees = [];
+
+      for (let i = 0; i < 100; i++) { // 50 árvores
+          let tree = new MyTree(this);
+
+          let x = (Math.random() - 0.5) * 60; // posição X aleatória entre -450 e 450
+          let z = (Math.random() - 0.5) * 60; // posição Y aleatória entre -450 e 450
+          let scale = 1 + Math.random() * 1.5; // escala entre 0.5 e 2.0
+          let angle = (Math.random() - 0.5) * 0.3; // inclinação entre -0.15 e 0.15 rad (pequena inclinação)
+          let sides = 6 + Math.floor(Math.random() * 6); // número de lados entre 6 e 11
+
+          this.trees.push({
+              obj: tree,
+              x: x,
+              z: z,
+              scale: scale,
+              angle: angle,
+              sides: sides
+          });
+      }
+
+
   }
   
   initLights() {
@@ -113,5 +138,15 @@ export class MyScene extends CGFscene {
     this.panorama.display();
 
     this.building.display();
+
+    // Draw trees
+    for (let tree of this.trees) {
+        this.pushMatrix();
+        this.translate(tree.x, 0, tree.z);
+        this.scale(tree.scale, tree.scale, tree.scale);
+        this.rotate(tree.angle, 1, 0, 0); 
+        tree.obj.display();
+        this.popMatrix();
+    }
   }
 }
