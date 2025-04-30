@@ -62,12 +62,17 @@ export class MyBuilding extends CGFobject {
         this.scene.setActiveShader(this.brickShader);
         this.brickTexture.bind(0);
         this.brickNormal.bind(1);
-    } else {
-        this.material.apply();
-    }
+        } else {
+            this.material.apply();
+        }
         this.scene.translate(x, y + height / 2, z);
         this.scene.scale(width, height, width);
         this.cube.display();
+
+        if (this.useShader) {
+            this.scene.setActiveShader(this.scene.defaultShader);
+        }
+
         this.scene.popMatrix();
     }
 
@@ -91,6 +96,17 @@ export class MyBuilding extends CGFobject {
                 this.scene.popMatrix();
             }
         }
+    }
+
+    updateWidth(width) {
+        this.width = width;
+        this.cube.updateWidth(width);
+        this.topQuad.updateWidth(width);
+    }
+
+    updateHeight(height) {
+        this.levels = height;
+        this.cube.updateHeight(height);
     }
 
     display() {

@@ -34,6 +34,9 @@ export class MyScene extends CGFscene {
     this.axis = new CGFaxis(this, 20, 1);
     this.plane = new MyPlane(this, 64);
 
+    this.buildingWidth = 15;
+    this.buildingHeigth = 6;
+
     // Create earth texture and panorama
 
     this.windowTexture = new CGFtexture(this, "textures/window.jpg");
@@ -41,7 +44,7 @@ export class MyScene extends CGFscene {
     this.groundTexture = new CGFtexture(this, "textures/ground.jpg");
     this.ground = new MyGround(this, this.groundTexture);
     this.panorama = new MyPanorama(this, this.earthTexture);
-    this.building = new MyBuilding(this, 15, 6, 2, this.windowTexture, [0.5, 0.5, 0.5, 1]);
+    this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, 2, this.windowTexture, [0.5, 0.5, 0.5, 1]);
   }
   
   initLights() {
@@ -59,6 +62,15 @@ export class MyScene extends CGFscene {
     this.lights[2].setDiffuse(1.0, 1.0, 1.0, 1.0);
     this.lights[2].enable();
     this.lights[2].update();
+
+    // In MyScene.js initLights() method
+    this.lights[3].setPosition(0, 50, 0, 1);
+    this.lights[3].setDiffuse(0.8, 0.8, 0.8, 1.0);
+    this.lights[3].setSpecular(0.0, 0.0, 0.0, 1.0);
+    this.lights[3].setConstantAttenuation(0.2);  // Make light reach far
+    this.lights[3].setLinearAttenuation(0.001);  // Slow falloff
+    this.lights[3].enable();
+    this.lights[3].update();
   }
   
   initCameras() {
@@ -93,6 +105,12 @@ export class MyScene extends CGFscene {
     this.setSpecular(0.5, 0.5, 0.5, 1.0);
     this.setShininess(10.0);
   }
+
+  updateBuilding() {
+    this.building.updateWidth(this.buildingWidth);
+    this.building.updateHeight(this.buildingHeight);
+  }
+
   display() {
     // ---- BEGIN Background, camera and axis setup
     // Clear image and depth buffer everytime we update the scene
