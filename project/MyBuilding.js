@@ -68,7 +68,7 @@ export class MyBuilding extends CGFobject {
         this.scene.translate(x, y + height / 2, z);
         this.scene.scale(width, height, width);
         this.cube.display();
-
+        this.width
         if (this.useShader) {
             this.scene.setActiveShader(this.scene.defaultShader);
         }

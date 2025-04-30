@@ -164,14 +164,7 @@ export class MyUnitCube extends CGFobject {
         this.height = height;
     }
     display() {
-        this.scene.pushMatrix();
-        
-        if (this.width !== undefined && this.width !== null) {
-            this.scene.scale(this.width, 1, this.width);
-        }
-        
         super.display();
-        this.scene.popMatrix();
     }
 }
 

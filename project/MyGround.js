@@ -16,7 +16,7 @@ export class MyGround extends CGFobject {
 		this.material.setSpecular(0.1, 0.1, 0.1, 1.0);
 
         this.material.setTexture(floorTexture);
-		this.material.setTextureWrap('REPEAT', 'REPEAT');
+		this.material.setTextureWrap('MIRRORED_REPEAT', 'MIRRORED_REPEAT');
     }
 
     display() {
@@ -25,7 +25,7 @@ export class MyGround extends CGFobject {
 
         this.material.apply();
         this.scene.pushMatrix();
-        this.scene.scale(1000, 0.1, 1000); // Scale to make it a floor
+        this.scene.scale(400, 0.01, 400); // Scale to make it a floor
         this.cube.display();
         this.scene.popMatrix();
     }

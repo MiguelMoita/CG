@@ -36,7 +36,7 @@ export class MyScene extends CGFscene {
     this.axis = new CGFaxis(this, 20, 1);
     this.plane = new MyPlane(this, 64);
 
-    this.buildingWidth = 15;
+    this.buildingWidth = 20;
     this.buildingHeigth = 6;
 
     // Create earth texture and panorama
@@ -48,26 +48,46 @@ export class MyScene extends CGFscene {
     this.panorama = new MyPanorama(this, this.earthTexture);
     this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, 2, this.windowTexture, [0.5, 0.5, 0.5, 1]);
 
+    // In MyScene.js, replace your current tree generation code with this:
     this.trees = [];
 
-      for (let i = 0; i < 100; i++) { // 50 árvores
-          let tree = new MyTree(this);
+    // Define grid parameters
+    const gridSize = 7;           // 6x6 grid
+    const gridSideLength = 60;    // 80 units per side
+    const cellSize = gridSideLength / gridSize;  // Size of each cell
+    const gridOffset = gridSideLength / 2;       // To center the grid around origin
 
-          let x = (Math.random() - 0.5) * 60; // posição X aleatória entre -450 e 450
-          let z = (Math.random() - 0.5) * 60; // posição Y aleatória entre -450 e 450
-          let scale = 1 + Math.random() * 1.5; // escala entre 0.5 e 2.0
-          let angle = (Math.random() - 0.5) * 0.3; // inclinação entre -0.15 e 0.15 rad (pequena inclinação)
-          let sides = 6 + Math.floor(Math.random() * 6); // número de lados entre 6 e 11
-
-          this.trees.push({
-              obj: tree,
-              x: x,
-              z: z,
-              scale: scale,
-              angle: angle,
-              sides: sides
-          });
+    // Create trees in a grid pattern
+    for (let row = 0; row < gridSize; row++) {
+      for (let col = 0; col < gridSize; col++) {
+        // Create a new tree
+        let tree = new MyTree(this);
+        
+        // Calculate base position of this grid cell
+        const baseX = (col * cellSize) - gridOffset + (cellSize/2);
+        const baseZ = (row * cellSize) - gridOffset + (cellSize/2);
+        
+        // Add random offset within the cell (±30% of cell size)
+        const offsetRange = cellSize * 0.3;
+        const x = baseX + (Math.random() * offsetRange * 2 - offsetRange);
+        const z = baseZ + (Math.random() * offsetRange * 2 - offsetRange);
+        
+        // Random properties for each tree
+        const scale = 2 + Math.random() * 1.5;  // Scale between 1 and 2.5
+        const angle = (Math.random() - 0.5) * 0.3;  // Slight random tilt
+        const sides = 6 + Math.floor(Math.random() * 6);  // Between 6 and 11 sides
+        
+        // Add tree to the array with its parameters
+        this.trees.push({
+          obj: tree,
+          x: x,
+          z: z,
+          scale: scale,
+          angle: angle,
+          sides: sides
+        });
       }
+    }
 
 
   }
@@ -99,7 +119,7 @@ export class MyScene extends CGFscene {
   }
   
   initCameras() {
-    this.camera = new CGFcamera(0.4, 0.1, 1000, vec3.fromValues(100, 100, 100), vec3.fromValues(0, 0, 0));
+    this.camera = new CGFcamera(0.4, 0.1, 10000, vec3.fromValues(100, 100, 100), vec3.fromValues(0, 10, 0));
   }
   
   checkKeys() {
@@ -131,9 +151,12 @@ export class MyScene extends CGFscene {
     this.setShininess(10.0);
   }
 
-  updateBuilding() {
+  updateBuildingHeigth() {
+    this.building.updateHeight(this.buildingHeigth);
+  }
+
+  updateBuildingWidth() {
     this.building.updateWidth(this.buildingWidth);
-    this.building.updateHeight(this.buildingHeight);
   }
 
   display() {
@@ -150,21 +173,38 @@ export class MyScene extends CGFscene {
     // Draw axis
 
     this.setDefaultAppearance();
+    
+    this.panorama.display();
+
+    this.pushMatrix();
+    this.translate(0, 10, 0);
 
     this.ground.display();
 
-    this.panorama.display();
+
+    this.pushMatrix();
+    this.translate(0, 0, -10);
 
     this.building.display();
+
+    this.popMatrix();
+
+
+    this.pushMatrix();
+    this.translate(0, 0, 30);
 
     // Draw trees
     for (let tree of this.trees) {
         this.pushMatrix();
         this.translate(tree.x, 0, tree.z);
-        this.scale(tree.scale, tree.scale, tree.scale);
+        this.scale(tree.scale/ 1.2, tree.scale, tree.scale/1.2);
         this.rotate(tree.angle, 1, 0, 0); 
         tree.obj.display();
         this.popMatrix();
     }
+
+    this.popMatrix();
+
+    this.popMatrix();
   }
 }

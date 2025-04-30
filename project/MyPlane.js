@@ -60,32 +60,7 @@ export class MyPlane extends CGFobject {
 	}
 
 	updateWidth(width) {
-        // Store the width value
 		this.width = width;
-		
-		// Re-generate the plane with the updated width
-		this.patchLength = 1.0 / this.nrDivs;
-		
-		// Update the vertices with the new width
-		this.vertices = [];
-		this.normals = [];
-		this.texCoords = [];
-		
-		var yCoord = 0.5;
-		for (var j = 0; j <= this.nrDivs; j++) {
-			var xCoord = -0.5;
-			for (var i = 0; i <= this.nrDivs; i++) {
-				// Apply width scaling to x coordinates
-				this.vertices.push(xCoord * this.width, yCoord, 0);
-				this.normals.push(0, 0, 1);
-				this.texCoords.push(this.minS + i * this.q, this.minT + j * this.w);
-				xCoord += this.patchLength;
-			}
-			yCoord -= this.patchLength;
-		}
-		
-		// Update buffers with the new vertices
-		this.initGLBuffers();
     }
 
 	setFillMode() { 
