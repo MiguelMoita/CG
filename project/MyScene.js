@@ -38,6 +38,7 @@ export class MyScene extends CGFscene {
 
     this.buildingWidth = 20;
     this.buildingHeigth = 6;
+    this.windowsLevel = 2;
 
     // Create earth texture and panorama
 
@@ -46,7 +47,7 @@ export class MyScene extends CGFscene {
     this.groundTexture = new CGFtexture(this, "textures/ground.jpg");
     this.ground = new MyGround(this, this.groundTexture);
     this.panorama = new MyPanorama(this, this.earthTexture);
-    this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, 2, this.windowTexture, [0.5, 0.5, 0.5, 1]);
+    this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, this.windowsLevel, this.windowTexture, [0.5, 0.5, 0.5, 1]);
 
     // In MyScene.js, replace your current tree generation code with this:
     this.trees = [];
@@ -152,11 +153,15 @@ export class MyScene extends CGFscene {
   }
 
   updateBuildingHeigth() {
-    this.building.updateHeight(this.buildingHeigth);
+    this.building.updateHeight(this.buildingHeigth + 1);
   }
 
   updateBuildingWidth() {
     this.building.updateWidth(this.buildingWidth);
+  }
+
+  updateWindows() {
+    this.building.updateWindows(this.windowsLevel);
   }
 
   display() {
