@@ -38,15 +38,21 @@ export class MyScene extends CGFscene {
 
     this.buildingWidth = 20;
     this.buildingHeigth = 6;
+    this.windowsLevel = 2;
+    this.selectedWindow = 0;
 
     // Create earth texture and panorama
 
     this.windowTexture = new CGFtexture(this, "textures/window.jpg");
+    this.windowTexture2 = new CGFtexture(this, "textures/window2.png");
+    this.windowTexture3 = new CGFtexture(this, "textures/window3.png");
+    this.windowTextures = [this.windowTexture, this.windowTexture2, this.windowTexture3];
+    this.windowsIDs = { 'Metal Window': 0, 'Blue Window': 1, 'Wooden Window': 2 };  
     this.earthTexture = new CGFtexture(this, "textures/background.jpg");
     this.groundTexture = new CGFtexture(this, "textures/ground.jpg");
     this.ground = new MyGround(this, this.groundTexture);
     this.panorama = new MyPanorama(this, this.earthTexture);
-    this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, 2, this.windowTexture, [0.5, 0.5, 0.5, 1]);
+    this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, this.windowsLevel, this.windowTexture, [0.5, 0.5, 0.5, 1]);
     this.forest = new MyForest(this); 
     this.heli = new MyHeli(this);
 
@@ -113,11 +119,21 @@ export class MyScene extends CGFscene {
   }
 
   updateBuildingHeigth() {
-    this.building.updateHeight(this.buildingHeigth);
+    this.building.updateHeight(this.buildingHeigth + 1);
   }
 
   updateBuildingWidth() {
     this.building.updateWidth(this.buildingWidth);
+  }
+
+  updateWindows() {
+    this.building.updateWindows(this.windowsLevel);
+  }
+
+  updateWindowTexture() {
+    const selectedWindowIndex = this.selectedWindow;
+    const newTexture = this.windowTextures[selectedWindowIndex]
+    this.building.updateWindowTexture(newTexture);
   }
 
   display() {

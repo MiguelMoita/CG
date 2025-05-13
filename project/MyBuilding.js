@@ -109,6 +109,15 @@ export class MyBuilding extends CGFobject {
         this.cube.updateHeight(height);
     }
 
+    updateWindows(windows) {
+        this.windows = windows;
+    }
+
+    updateWindowTexture(texture) {
+        this.windowTexture = texture;
+        this.windowQuad.updateTexture(texture);
+    }
+
     display() {
         const unitWidth = this.width / 3;
 

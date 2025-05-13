@@ -63,4 +63,10 @@ export class MyWindow extends CGFobject {
 		this.texCoords = [...coords];
 		this.updateTexCoordsGLBuffers();
 	}
+
+	updateTexture(texture) {
+		this.material.setTexture(texture);
+		this.material.apply();
+		this.updateTexCoordsGLBuffers();
+	}
 }
