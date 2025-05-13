@@ -17,6 +17,12 @@ export class MyPanorama extends CGFobject {
         this.material.setTexture(this.texture);
     }
 
+    updatePosition(x, y, z) {
+        this.scene.camera.position[0] = x;
+        this.scene.camera.position[1] = y;
+        this.scene.camera.position[2] = z;
+    }
+
     display() {
         this.scene.pushMatrix();
 
