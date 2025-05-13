@@ -29,7 +29,7 @@ export class MyForest extends CGFobject {
 
         const baseX = (col * cellWidth) - offsetX + (cellWidth / 2);
         const baseZ = (row * cellHeight) - offsetZ + (cellHeight / 2);
-        const offsetRange = Math.min(cellHeight, cellWidth) * 0.3;
+        const offsetRange = Math.min(cellHeight, cellWidth) * 0.4;
         const x = baseX + (Math.random() * offsetRange * 2 - offsetRange);
         const z = baseZ + (Math.random() * offsetRange * 2 - offsetRange);
 
@@ -48,7 +48,7 @@ export class MyForest extends CGFobject {
           scale: scale,
           tiltX: tiltX,
           tiltZ: tiltZ,
-          angle: angle,
+          angle: 0,
           sides: sides
         });
       }
