@@ -113,6 +113,11 @@ export class MyBuilding extends CGFobject {
         this.windows = windows;
     }
 
+    updateWindowTexture(texture) {
+        this.windowTexture = texture;
+        this.windowQuad.updateTexture(texture);
+    }
+
     display() {
         const unitWidth = this.width / 3;
 

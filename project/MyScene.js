@@ -39,10 +39,15 @@ export class MyScene extends CGFscene {
     this.buildingWidth = 20;
     this.buildingHeigth = 6;
     this.windowsLevel = 2;
+    this.selectedWindow = 0;
 
     // Create earth texture and panorama
 
     this.windowTexture = new CGFtexture(this, "textures/window.jpg");
+    this.windowTexture2 = new CGFtexture(this, "textures/window2.png");
+    this.windowTexture3 = new CGFtexture(this, "textures/window3.png");
+    this.windowTextures = [this.windowTexture, this.windowTexture2, this.windowTexture3];
+    this.windowsIDs = { 'Metal Window': 0, 'Blue Window': 1, 'Wooden Window': 2 };  
     this.earthTexture = new CGFtexture(this, "textures/background.jpg");
     this.groundTexture = new CGFtexture(this, "textures/ground.jpg");
     this.ground = new MyGround(this, this.groundTexture);
@@ -162,6 +167,12 @@ export class MyScene extends CGFscene {
 
   updateWindows() {
     this.building.updateWindows(this.windowsLevel);
+  }
+
+  updateWindowTexture() {
+    const selectedWindowIndex = this.selectedWindow;
+    const newTexture = this.windowTextures[selectedWindowIndex]
+    this.building.updateWindowTexture(newTexture);
   }
 
   display() {
