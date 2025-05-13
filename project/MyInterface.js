@@ -23,6 +23,20 @@ export class MyInterface extends CGFinterface {
         f0.add(this.scene, 'windowsLevel', 2, 5).name("No of Windows").step(1).onChange(this.scene.updateWindows.bind(this.scene));
         f0.add(this.scene, 'selectedWindow', this.scene.windowsIDs).name('Window Texture').onChange(this.scene.updateWindowTexture.bind(this.scene));
 
+        var f1 = this.gui.addFolder('Forest');
+        f1.add(this.scene, 'forestCols', 5, 20).name("Forest Columns").step(1).onChange(() => {
+            clearTimeout(this.updateTimeout);
+            this.updateTimeout = setTimeout(() => this.scene.updateForestColumns(), 200);
+          });  
+        f1.add(this.scene, 'forestRows', 5, 20).name("Forest Rows").step(1).onChange(() => {
+            clearTimeout(this.updateTimeout);
+            this.updateTimeout = setTimeout(() => this.scene.updateForestColumns(), 200);
+          });
+        /*f1.add(this.scene, 'forestSize', 50, 200).name("Forest Size").step(1).onChange(() => {
+        clearTimeout(this.updateTimeout);
+        this.updateTimeout = setTimeout(() => this.scene.updateForestColumns(), 200);
+          });*/
+
         this.initKeys();
 
         return true;

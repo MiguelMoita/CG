@@ -41,6 +41,10 @@ export class MyScene extends CGFscene {
     this.windowsLevel = 2;
     this.selectedWindow = 0;
 
+    this.forestCols = 4;
+    this.forestRows = 5;
+    this.forestSize = 50;
+
     // Create earth texture and panorama
 
     this.windowTexture = new CGFtexture(this, "textures/window.jpg");
@@ -53,9 +57,9 @@ export class MyScene extends CGFscene {
     this.ground = new MyGround(this, this.groundTexture);
     this.panorama = new MyPanorama(this, this.earthTexture);
     this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, this.windowsLevel, this.windowTexture, [0.5, 0.5, 0.5, 1]);
-    this.forest = new MyForest(this); 
+    this.forest = new MyForest(this, this.forestCols, this.forestRows, this.forestSize); 
     this.heli = new MyHeli(this);
-    this.setUpdatePeriod(16);
+    this.setUpdatePeriod(160);
 
 
   }
@@ -246,6 +250,18 @@ export class MyScene extends CGFscene {
     const selectedWindowIndex = this.selectedWindow;
     const newTexture = this.windowTextures[selectedWindowIndex]
     this.building.updateWindowTexture(newTexture);
+  }
+
+  updateForestColumns() {
+    this.forest.updateColumns(this.forestCols);
+  }
+
+  updateForestRows() {
+    this.forest.updateRows(this.forestRows);
+  }
+
+  updateForestSize() {
+    this.forest.updateSize(this.forestSize);
   }
 
   display() {
