@@ -55,6 +55,7 @@ export class MyScene extends CGFscene {
     this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, this.windowsLevel, this.windowTexture, [0.5, 0.5, 0.5, 1]);
     this.forest = new MyForest(this); 
     this.heli = new MyHeli(this);
+    this.setUpdatePeriod(16);
 
 
   }
@@ -109,6 +110,7 @@ export class MyScene extends CGFscene {
 
   update(t) {
     this.checkKeys();
+    this.heli.update(t);
   }
 
   setDefaultAppearance() {
@@ -176,7 +178,7 @@ export class MyScene extends CGFscene {
     
 
     this.pushMatrix();
-    this.translate(0, this.buildingHeigth, -10); 
+    this.translate(0, this.buildingHeigth + 15, -10); 
     this.heli.display();
     this.popMatrix();
 

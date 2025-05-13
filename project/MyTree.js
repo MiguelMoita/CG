@@ -9,7 +9,7 @@ export class MyTree extends CGFobject {
         this.trunk = new MyCilinder(scene, 8, 4); // Tronco
         this.canopies = [];
 
-
+        // Textura e material das folhas
         this.leavesTex = new CGFtexture(scene, "textures/leaves.jpeg");
         this.leavesMaterial = new CGFappearance(scene);
         this.leavesMaterial.setAmbient(0.3, 0.5, 0.3, 1);
@@ -18,7 +18,16 @@ export class MyTree extends CGFobject {
         this.leavesMaterial.setShininess(10.0);
         this.leavesMaterial.setTexture(this.leavesTex);
 
-        // Criar 3-5 camadas de copa (pirâmides)
+        // Textura e material do tronco
+        this.trunkTex = new CGFtexture(scene, "textures/tronco.jpg");
+        this.trunkMaterial = new CGFappearance(scene);
+        this.trunkMaterial.setAmbient(0.4, 0.2, 0.1, 1.0);
+        this.trunkMaterial.setDiffuse(0.5, 0.3, 0.1, 1.0);
+        this.trunkMaterial.setSpecular(0.1, 0.1, 0.1, 1.0);
+        this.trunkMaterial.setShininess(5.0);
+        this.trunkMaterial.setTexture(this.trunkTex);
+
+        // Criar de 3 a 5 camadas de copa (pirâmides)
         let layers = 3 + Math.floor(Math.random() * 3); // 3, 4 ou 5 pirâmides
         for (let i = 0; i < layers; i++) {
             let slices = 4 + Math.floor(Math.random() * 4); // entre 4 e 7 lados
@@ -27,21 +36,19 @@ export class MyTree extends CGFobject {
     }
 
     display() {
-        // Material tronco
+        
         this.scene.pushMatrix();
-        this.scene.setAmbient(0.4, 0.2, 0.1, 1.0);
-        this.scene.setDiffuse(0.5, 0.3, 0.1, 1.0);
-        this.scene.scale(0.2, 1, 0.2); // tronco mais fino e alto
+        this.scene.scale(0.2, 1, 0.2); // tronco fino e alto
+        this.trunkMaterial.apply(); 
         this.trunk.display();
         this.scene.popMatrix();
 
-        this.leavesMaterial.apply();
-
         // Desenhar camadas da copa
+        this.leavesMaterial.apply();
         for (let i = 0; i < this.canopies.length; i++) {
             this.scene.pushMatrix();
-            this.scene.translate(0, 1 + i * 0.6, 0); // subir cada camada
-            let scaleFactor = 1.2 - i * 0.2; // pirâmides a diminuir no topo
+            this.scene.translate(0, 1 + i * 0.6, 0); // empilhar pirâmides
+            let scaleFactor = 1.2 - i * 0.2; // menor no topo
             this.scene.scale(scaleFactor, 0.7, scaleFactor);
             this.canopies[i].display();
             this.scene.popMatrix();
