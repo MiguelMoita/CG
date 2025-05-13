@@ -3,8 +3,8 @@ import { MyBuilding } from "./MyBuilding.js";
 import { MyPanorama } from "./MyPanorama.js";
 import { MyPlane } from "./MyPlane.js";
 import { MyGround } from "./MyGround.js";
-import { MyTree } from "./MyTree.js";
-
+import { MyHeli } from './MyHeli.js';
+import { MyForest } from "./MyForest.js";
 
 /**
  * MyScene
@@ -47,47 +47,8 @@ export class MyScene extends CGFscene {
     this.ground = new MyGround(this, this.groundTexture);
     this.panorama = new MyPanorama(this, this.earthTexture);
     this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, 2, this.windowTexture, [0.5, 0.5, 0.5, 1]);
-
-    // In MyScene.js, replace your current tree generation code with this:
-    this.trees = [];
-
-    // Define grid parameters
-    const gridSize = 7;           // 6x6 grid
-    const gridSideLength = 60;    // 80 units per side
-    const cellSize = gridSideLength / gridSize;  // Size of each cell
-    const gridOffset = gridSideLength / 2;       // To center the grid around origin
-
-    // Create trees in a grid pattern
-    for (let row = 0; row < gridSize; row++) {
-      for (let col = 0; col < gridSize; col++) {
-        // Create a new tree
-        let tree = new MyTree(this);
-        
-        // Calculate base position of this grid cell
-        const baseX = (col * cellSize) - gridOffset + (cellSize/2);
-        const baseZ = (row * cellSize) - gridOffset + (cellSize/2);
-        
-        // Add random offset within the cell (±30% of cell size)
-        const offsetRange = cellSize * 0.3;
-        const x = baseX + (Math.random() * offsetRange * 2 - offsetRange);
-        const z = baseZ + (Math.random() * offsetRange * 2 - offsetRange);
-        
-        // Random properties for each tree
-        const scale = 2 + Math.random() * 1.5;  // Scale between 1 and 2.5
-        const angle = (Math.random() - 0.5) * 0.3;  // Slight random tilt
-        const sides = 6 + Math.floor(Math.random() * 6);  // Between 6 and 11 sides
-        
-        // Add tree to the array with its parameters
-        this.trees.push({
-          obj: tree,
-          x: x,
-          z: z,
-          scale: scale,
-          angle: angle,
-          sides: sides
-        });
-      }
-    }
+    this.forest = new MyForest(this); 
+    this.heli = new MyHeli(this);
 
 
   }
@@ -160,8 +121,6 @@ export class MyScene extends CGFscene {
   }
 
   display() {
-    // ---- BEGIN Background, camera and axis setup
-    // Clear image and depth buffer everytime we update the scene
     this.gl.viewport(0, 0, this.gl.canvas.width, this.gl.canvas.height);
     this.gl.clear(this.gl.COLOR_BUFFER_BIT | this.gl.DEPTH_BUFFER_BIT);
     // Initialize Model-View matrix as identity (no transformation
@@ -192,17 +151,17 @@ export class MyScene extends CGFscene {
 
     this.pushMatrix();
     this.translate(0, 0, 30);
+    this.popMatrix();
 
-    // Draw trees
-    for (let tree of this.trees) {
-        this.pushMatrix();
-        this.translate(tree.x, 0, tree.z);
-        this.scale(tree.scale/ 1.2, tree.scale, tree.scale/1.2);
-        this.rotate(tree.angle, 1, 0, 0); 
-        tree.obj.display();
-        this.popMatrix();
-    }
+    this.pushMatrix();
+    this.translate(0, 0, 30);
+    this.forest.display(); 
+    this.popMatrix();
+    
 
+    this.pushMatrix();
+    this.translate(0, this.buildingHeigth, -10); 
+    this.heli.display();
     this.popMatrix();
 
     this.popMatrix();
