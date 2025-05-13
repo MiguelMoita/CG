@@ -1,4 +1,4 @@
-import { CGFobject } from '../lib/CGF.js';
+import { CGFobject , CGFtexture, CGFappearance } from '../lib/CGF.js';
 import { MyCilinder } from './MyCilinder.js';
 import { MyPyramid } from './MyPyramid.js';
 
@@ -8,6 +8,15 @@ export class MyTree extends CGFobject {
 
         this.trunk = new MyCilinder(scene, 8, 4); // Tronco
         this.canopies = [];
+
+
+        this.leavesTex = new CGFtexture(scene, "textures/leaves.jpeg");
+        this.leavesMaterial = new CGFappearance(scene);
+        this.leavesMaterial.setAmbient(0.3, 0.5, 0.3, 1);
+        this.leavesMaterial.setDiffuse(0.5, 0.7, 0.5, 1);
+        this.leavesMaterial.setSpecular(0.1, 0.1, 0.1, 1);
+        this.leavesMaterial.setShininess(10.0);
+        this.leavesMaterial.setTexture(this.leavesTex);
 
         // Criar 3-5 camadas de copa (pirâmides)
         let layers = 3 + Math.floor(Math.random() * 3); // 3, 4 ou 5 pirâmides
@@ -26,9 +35,7 @@ export class MyTree extends CGFobject {
         this.trunk.display();
         this.scene.popMatrix();
 
-        // Material copa (verde)
-        this.scene.setAmbient(0.1, 0.4, 0.1, 1.0);
-        this.scene.setDiffuse(0.2, 0.6, 0.2, 1.0);
+        this.leavesMaterial.apply();
 
         // Desenhar camadas da copa
         for (let i = 0; i < this.canopies.length; i++) {
