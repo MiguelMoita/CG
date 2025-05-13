@@ -129,25 +129,135 @@ export class MyScene extends CGFscene {
   }
   
   checkKeys() {
-    var text = "Keys pressed: ";
-    var keysPressed = false;
-
-    // Check for key codes e.g. in https://keycode.info/
+    const cameraSpeed = 0.5; // Speed of camera movement
+    const rotationSpeed = 0.01; // Angular rotation speed in radians (adjust as needed)
+  
+    // Move forward (W key)
     if (this.gui.isKeyPressed("KeyW")) {
-      text += " W ";
-      keysPressed = true;
+      // Get camera position and target
+      const position = this.camera.position;
+      const target = this.camera.target;
+      
+      // Calculate direction vector
+      const direction = vec3.create();
+      vec3.subtract(direction, target, position);
+      vec3.normalize(direction, direction);
+      
+      // Move camera position and target in the direction (forward)
+      const newPosition = vec3.create();
+      const newTarget = vec3.create();
+      
+      // Manually calculate new position: position + direction * speed
+      newPosition[0] = position[0] + direction[0] * cameraSpeed;
+      newPosition[1] = position[1] + direction[1] * cameraSpeed;
+      newPosition[2] = position[2] + direction[2] * cameraSpeed;
+      
+      // Manually calculate new target: target + direction * speed
+      newTarget[0] = target[0] + direction[0] * cameraSpeed;
+      newTarget[1] = target[1] + direction[1] * cameraSpeed;
+      newTarget[2] = target[2] + direction[2] * cameraSpeed;
+      
+      // Update camera
+      this.camera.position = newPosition;
+      this.camera.target = newTarget;
     }
-
+    
+    // Move backward (S key)
     if (this.gui.isKeyPressed("KeyS")) {
-      text += " S ";
-      keysPressed = true;
+      // Get camera position and target
+      const position = this.camera.position;
+      const target = this.camera.target;
+      
+      // Calculate direction vector
+      const direction = vec3.create();
+      vec3.subtract(direction, target, position);
+      vec3.normalize(direction, direction);
+      
+      // Move camera position and target in the opposite direction (backward)
+      const newPosition = vec3.create();
+      const newTarget = vec3.create();
+      
+      // Manually calculate new position: position - direction * speed
+      newPosition[0] = position[0] - direction[0] * cameraSpeed;
+      newPosition[1] = position[1] - direction[1] * cameraSpeed;
+      newPosition[2] = position[2] - direction[2] * cameraSpeed;
+      
+      // Manually calculate new target: target - direction * speed
+      newTarget[0] = target[0] - direction[0] * cameraSpeed;
+      newTarget[1] = target[1] - direction[1] * cameraSpeed;
+      newTarget[2] = target[2] - direction[2] * cameraSpeed;
+      
+      // Update camera
+      this.camera.position = newPosition;
+      this.camera.target = newTarget;
     }
-    if (keysPressed)
-      console.log(text);
-  }
 
+      // Rotate left (A key)
+    if (this.gui.isKeyPressed("KeyA")) {
+      // Get camera position and target
+      const position = this.camera.position;
+      const target = this.camera.target;
+      
+      // Calculate the vector from position to target
+      const lookVector = vec3.create();
+      vec3.subtract(lookVector, target, position);
+      
+      // Create rotation matrix around Y axis (counter-clockwise)
+      const rotationMatrix = mat4.create();
+      mat4.rotateY(rotationMatrix, rotationMatrix, rotationSpeed);
+      
+      // Apply rotation to look vector
+      vec4.transformMat4(lookVector, [lookVector[0], lookVector[1], lookVector[2], 0], rotationMatrix);
+      
+      // Calculate new target position
+      const newTarget = vec3.create();
+      newTarget[0] = position[0] + lookVector[0];
+      newTarget[1] = position[1] + lookVector[1];
+      newTarget[2] = position[2] + lookVector[2];
+      
+      // Update camera target (position stays the same)
+      this.camera.target = newTarget;
+    }
+    
+    // Rotate right (D key)
+    if (this.gui.isKeyPressed("KeyD")) {
+      // Get camera position and target
+      const position = this.camera.position;
+      const target = this.camera.target;
+      
+      // Calculate the vector from position to target
+      const lookVector = vec3.create();
+      vec3.subtract(lookVector, target, position);
+      
+      // Create rotation matrix around Y axis (clockwise)
+      const rotationMatrix = mat4.create();
+      mat4.rotateY(rotationMatrix, rotationMatrix, -rotationSpeed);
+      
+      // Apply rotation to look vector
+      vec4.transformMat4(lookVector, [lookVector[0], lookVector[1], lookVector[2], 0], rotationMatrix);
+      
+      // Calculate new target position
+      const newTarget = vec3.create();
+      newTarget[0] = position[0] + lookVector[0];
+      newTarget[1] = position[1] + lookVector[1];
+      newTarget[2] = position[2] + lookVector[2];
+      
+      // Update camera target (position stays the same)
+      this.camera.target = newTarget;
+    }
+  }
+  
   update(t) {
     this.checkKeys();
+    
+    // Update panorama position to follow camera
+    if (this.panorama) {
+      this.panorama.updatePosition(
+        this.camera.position[0], 
+        this.camera.position[1], 
+        this.camera.position[2]
+      );
+    }
   }
 
   setDefaultAppearance() {
