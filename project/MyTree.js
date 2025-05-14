@@ -7,9 +7,9 @@ export class MyTree extends CGFobject {
     constructor(scene) {
         super(scene);
 
-        this.trunk = new MyCilinder(scene, 14, 10); // Tronco
+        this.trunk = new MyCilinder(scene, 6, 6); // Tronco
         this.canopies = [];
-        this.shadow = new MyPlane(scene, 10); // Sombra
+        this.shadow = new MyPlane(scene, 4); // Sombra
 
         // Textura e material das folhas
         this.leavesMaterial = new CGFappearance(scene);
@@ -75,6 +75,8 @@ export class MyTree extends CGFobject {
         this.scene.translate(0, 0.01, 0); // mover sombra para baixo
         this.scene.scale(1.5, 1.5, 1.5); // sombra achatada
         this.scene.rotate(-Math.PI / 2, 1, 0, 0); // Rotacionar sombra
+        this.scene.gl.enable(this.scene.gl.BLEND);
+        this.scene.gl.blendFuncSeparate(this.scene.gl.SRC_ALPHA, this.scene.gl.ONE_MINUS_SRC_ALPHA, this.scene.gl.ONE, this.scene.gl.ONE);
         this.shadowMaterial.apply();
         this.shadow.display();
         this.scene.popMatrix();
