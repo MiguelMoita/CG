@@ -5,6 +5,7 @@ import { MyPlane } from "./MyPlane.js";
 import { MyGround } from "./MyGround.js";
 import { MyHeli } from './MyHeli.js';
 import { MyForest } from "./MyForest.js";
+import { MyLake } from "./MyLake.js";
 
 /**
  * MyScene
@@ -48,8 +49,6 @@ export class MyScene extends CGFscene {
     this.forestRows = 5;
     this.forestSize = 50;
 
-    // Create earth texture and panorama
-
     this.windowTexture = new CGFtexture(this, "textures/window.jpg");
     this.windowTexture2 = new CGFtexture(this, "textures/window2.png");
     this.windowTexture3 = new CGFtexture(this, "textures/window3.png");
@@ -62,6 +61,7 @@ export class MyScene extends CGFscene {
     this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, this.windowsLevel, this.windowTexture, [0.5, 0.5, 0.5, 1]);
     this.forest = new MyForest(this, this.forestCols, this.forestRows, this.forestSize); 
     this.heli = new MyHeli(this);
+    this.lake = new MyLake(this);
     this.setUpdatePeriod(160);
 
 
@@ -219,6 +219,7 @@ export class MyScene extends CGFscene {
   update(t) {
     this.checkKeys();
     this.heli.update(t);
+    this.lake.update(t);
     
     // Update panorama position to follow camera
     if (this.panorama) {
@@ -305,11 +306,18 @@ export class MyScene extends CGFscene {
     this.forest.display(); 
     this.popMatrix();
     
+    this.pushMatrix();
+    this.translate(20, 0, -30);
+
+    this.lake.display();
+
+    this.popMatrix();
 
     this.pushMatrix();
     this.translate(0, this.buildingHeigth + 15, -10); 
     this.heli.display();
     this.popMatrix();
+
 
     this.popMatrix();
   }
