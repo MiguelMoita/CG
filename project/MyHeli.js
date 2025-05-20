@@ -7,7 +7,7 @@ import { MyCone } from './MyCone.js';
 import { MyBucket } from './MyBucket.js';
 
 export class MyHeli extends CGFobject {
-  constructor(scene) {
+  constructor(scene, iX = 0, iY = 10, iZ = -10) {
     super(scene);
     this.scene = scene;
 
@@ -25,8 +25,11 @@ export class MyHeli extends CGFobject {
     // Estado animável
     this.rotorAngle    = 0;
     this.backRotorAngle= 0;
-    this.phase         = 0;      // 0 → pro lago | 1 → girar | 2 → pro prédio
-    this.pos           = { x:0, y:2.5, z:-30 };
+    this.pos = {
+        x: iX === undefined ? 0 : iX,
+        y: iY === undefined ? 10 : iY,
+        z: iZ === undefined ? -10 : iZ
+    };
     this.rotY          = 0;
 
     this.initAppearances();
@@ -64,130 +67,122 @@ export class MyHeli extends CGFobject {
     const s1 = 0.015, s2 = -0.02;
     this.rotorAngle     = (t * s1) % (2*Math.PI);
     this.backRotorAngle = (t * s2) % (2*Math.PI);
+  }
 
-    // Movimento faseado
-    const speed = 0.05;
-    if (this.phase === 0) {
-      if (this.pos.x < 10) this.pos.x += speed;
-      else this.phase = 1;
-    } else if (this.phase === 1) {
-      if (this.rotY < Math.PI/2) this.rotY += 0.02;
-      else this.phase = 2;
-    } else if (this.phase === 2) {
-      if (this.pos.z > -10) this.pos.z -= speed;
-    }
+  getPosition() {
+    return [this.pos.x, this.pos.y, this.pos.z];
   }
 
   display() {
     this.scene.pushMatrix();
-      // posição e orientação geral
-      this.scene.translate(this.pos.x, this.pos.y, this.pos.z);
-      this.scene.rotate(this.rotY,0,1,0);
+    // posição e orientação geral
+    this.scene.translate(this.pos.x, this.pos.y, this.pos.z);
+    this.scene.rotate(this.rotY,0,1,0);
 
-      // 1) Cabine
-      this.scene.pushMatrix();
-        this.scene.translate(0,0.5,0);
-        this.scene.scale(1.5,1,1);
-        this.cabinApp.apply();
-        this.cabin.display();
-      this.scene.popMatrix();
+    // 1) Cabine
+    this.scene.pushMatrix();
+    this.scene.translate(0,0.5,0);
+    this.scene.scale(1.5,1,1);
+    this.cabinApp.apply();
+    this.cabin.display();
+    this.scene.popMatrix();
 
-      // 2) Nariz cónico
-      this.scene.pushMatrix();
-        this.scene.translate(1.5,0.5,0);
-        this.scene.rotate(Math.PI/2,0,0,1);
-        this.scene.scale(0.3,0.3,0.6);
-        this.noseApp.apply();
-        this.nose.display();
-      this.scene.popMatrix();
+    // 2) Nariz cónico
+    this.scene.pushMatrix();
+    this.scene.translate(1.5,0.5,0);
+    this.scene.rotate(Math.PI/2,0,0,1);
+    this.scene.scale(0.3,0.3,0.6);
+    this.noseApp.apply();
+    this.nose.display();
+    this.scene.popMatrix();
 
-      // 3) Cauda
-      this.scene.pushMatrix();
-        this.scene.translate(-3.5,0.5,0);
-        this.scene.rotate(Math.PI/2,0,0,1);
-        this.scene.scale(0.2,4.0,0.2);
-        this.tailApp.apply();
-        this.tail.display();
-      this.scene.popMatrix();
+    // 3) Cauda
+    this.scene.pushMatrix();
+    this.scene.translate(-3.5,0.5,0);
+    this.scene.rotate(Math.PI/2,0,0,1);
+    this.scene.scale(0.2,4.0,0.2);
+    this.tailApp.apply();
+    this.tail.display();
+    this.scene.popMatrix();
 
-      // 4) Hélices coaxiais
-      this.rotorApp.apply();
-      const hgt = 1.5;
-      // Hélice superior (horária)
+    // 4) Hélices coaxiais
+    this.rotorApp.apply();
+    const hgt = 1.5;
+    // Hélice superior (horária)
+    this.scene.pushMatrix();
+    this.scene.translate(0,hgt,0);
+    this.scene.rotate(this.rotorAngle,0,1,0);
+    [[6,0.1],[0.1,6]].forEach(scale=>{
       this.scene.pushMatrix();
-        this.scene.translate(0,hgt,0);
-        this.scene.rotate(this.rotorAngle,0,1,0);
-        [[6,0.1],[0.1,6]].forEach(scale=>{
-          this.scene.pushMatrix();
-            this.scene.scale(scale[0],1,scale[1]);
-            this.rotorBlade.display();
-          this.scene.popMatrix();
-        });
+        this.scene.scale(scale[0],1,scale[1]);
+        this.rotorBlade.display();
       this.scene.popMatrix();
-      // Hélice inferior (anti-horária)
+    });
+    this.scene.popMatrix();
+    // Hélice inferior (anti-horária)
+    this.scene.pushMatrix();
+    this.scene.translate(0,hgt-0.1,0);
+    this.scene.rotate(-this.rotorAngle,0,1,0);
+    [[5.8,0.1],[0.1,5.8]].forEach(scale=>{
       this.scene.pushMatrix();
-        this.scene.translate(0,hgt-0.1,0);
-        this.scene.rotate(-this.rotorAngle,0,1,0);
-        [[5.8,0.1],[0.1,5.8]].forEach(scale=>{
-          this.scene.pushMatrix();
-            this.scene.scale(scale[0],1,scale[1]);
-            this.rotorBlade.display();
-          this.scene.popMatrix();
-        });
+        this.scene.scale(scale[0],1,scale[1]);
+        this.rotorBlade.display();
       this.scene.popMatrix();
+    });
+    this.scene.popMatrix();
 
-      // 5) Eixo central do rotor
-      this.scene.pushMatrix();
-        this.scene.translate(0,hgt-0.2,0);
-        this.scene.scale(0.1,0.3,0.1);
-        this.rotorAxis.display();
-      this.scene.popMatrix();
+    // 5) Eixo central do rotor
+    this.scene.pushMatrix();
+    this.scene.translate(0,hgt-0.2,0);
+    this.scene.scale(0.1,0.3,0.1);
+    this.rotorAxis.display();
+    this.scene.popMatrix();
 
-      // 6) Hélice traseira
+    // 6) Hélice traseira
+    this.scene.pushMatrix();
+    this.scene.translate(-5.8,0.5,0);
+    this.scene.rotate(Math.PI/2,0,1,0);
+    this.scene.rotate(this.backRotorAngle,1,0,0);
+    [[0.1,2],[0.1,-2]].forEach(scale=>{
       this.scene.pushMatrix();
-        this.scene.translate(-5.8,0.5,0);
-        this.scene.rotate(Math.PI/2,0,1,0);
-        this.scene.rotate(this.backRotorAngle,1,0,0);
-        [[0.1,2],[0.1,-2]].forEach(scale=>{
-          this.scene.pushMatrix();
-            this.scene.scale(scale[0],1,scale[1]);
-            this.backRotorBlade.display();
-          this.scene.popMatrix();
-        });
+        this.scene.scale(scale[0],1,scale[1]);
+        this.backRotorBlade.display();
       this.scene.popMatrix();
+    });
+    this.scene.popMatrix();
 
-      // 7) Trem de aterragem
-      this.skidApp.apply();
-      const legY = -0.2, legX=0.7, legZ=1.0;
-      [-1,1].forEach(sx=>{
-        [-1,1].forEach(sz=>{
-          this.scene.pushMatrix();
-            this.scene.translate(sx*legX,legY,sz*legZ);
-            this.scene.scale(0.05,1.0,0.05);
-            this.skidLeg.display();
-          this.scene.popMatrix();
-        });
-      });
+    // 7) Trem de aterragem
+    this.skidApp.apply();
+    const legY = -0.2, legX=0.7, legZ=1.0;
+    [-1,1].forEach(sx=>{
       [-1,1].forEach(sz=>{
         this.scene.pushMatrix();
-          this.scene.translate(0,legY+0.5,sz*legZ);
-          this.scene.scale(1.6,0.05,0.05);
-          this.skidBar.display();
-        this.scene.popMatrix();
-      });
-
-      // 8) Cordas e balde
-      [[0.1,0.1],[-0.1,-0.1]].forEach(offset=>{
-        this.scene.pushMatrix();
-          this.scene.translate(offset[0],legY,offset[1]);
-          this.scene.scale(0.01,1.0,0.01);
+          this.scene.translate(sx*legX,legY,sz*legZ);
+          this.scene.scale(0.05,1.0,0.05);
           this.skidLeg.display();
         this.scene.popMatrix();
       });
+    });
+    [-1,1].forEach(sz=>{
       this.scene.pushMatrix();
-        this.scene.translate(0,legY-0.5,0);
-        this.bucket.display();
+        this.scene.translate(0,legY+0.5,sz*legZ);
+        this.scene.scale(1.6,0.05,0.05);
+        this.skidBar.display();
       this.scene.popMatrix();
+    });
+
+    // 8) Cordas e balde
+    [[0.1,0.1],[-0.1,-0.1]].forEach(offset=>{
+      this.scene.pushMatrix();
+        this.scene.translate(offset[0],legY,offset[1]);
+        this.scene.scale(0.01,1.0,0.01);
+        this.skidLeg.display();
+      this.scene.popMatrix();
+    });
+    this.scene.pushMatrix();
+    this.scene.translate(0,legY-0.5,0);
+    this.bucket.display();
+    this.scene.popMatrix();
 
     this.scene.popMatrix();
   }

@@ -18,7 +18,6 @@ export class MyScene extends CGFscene {
   init(application) {
     super.init(application);
 
-    this.initCameras();
     this.initLights();
 
     //Background color
@@ -60,10 +59,11 @@ export class MyScene extends CGFscene {
     this.panorama = new MyPanorama(this, this.earthTexture);
     this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, this.windowsLevel, this.windowTexture, [0.5, 0.5, 0.5, 1]);
     this.forest = new MyForest(this, this.forestCols, this.forestRows, this.forestSize); 
-    this.heli = new MyHeli(this);
+    this.heli = new MyHeli(this, undefined, this.buildingHeigth +2, undefined);
     this.lake = new MyLake(this);
     this.setUpdatePeriod(160);
 
+    this.initCameras();
 
   }
   
@@ -221,6 +221,13 @@ export class MyScene extends CGFscene {
     this.heli.update(t);
     this.lake.update(t);
     
+    const heliPos = this.heli.getPosition();
+    const newTarget = vec3.create();
+    newTarget[0] = heliPos[0];
+    newTarget[1] = heliPos[1];
+    newTarget[2] = heliPos[2];
+    this.camera.setTarget(newTarget);
+
     // Update panorama position to follow camera
     if (this.panorama) {
       this.panorama.updatePosition(
@@ -281,7 +288,7 @@ export class MyScene extends CGFscene {
 
     this.setDefaultAppearance();
     
-    this.panorama.display();
+    //this.panorama.display();
 
     this.pushMatrix();
     this.translate(0, 10, 0);
@@ -314,7 +321,6 @@ export class MyScene extends CGFscene {
     this.popMatrix();
 
     this.pushMatrix();
-    this.translate(0, this.buildingHeigth + 15, -10); 
     this.heli.display();
     this.popMatrix();
 
