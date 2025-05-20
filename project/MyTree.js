@@ -17,7 +17,7 @@ export class MyTree extends CGFobject {
         this.leavesMaterial.setDiffuse(0.5, 0.7, 0.5, 1);
         this.leavesMaterial.setSpecular(0.1, 0.1, 0.1, 1);
         this.leavesMaterial.setShininess(10.0);
-        this.leavesMaterial.loadTexture('textures/leaves.jpeg');
+        this.leavesMaterial.loadTexture('textures/leaves.jpg');
         this.leavesMaterial.setTextureWrap('REPEAT', 'REPEAT');
 
         // Textura e material do tronco
