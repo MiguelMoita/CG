@@ -59,7 +59,7 @@ export class MyScene extends CGFscene {
     this.forest = new MyForest(this, this.forestCols, this.forestRows, this.forestSize); 
     this.heli = new MyHeli(this, undefined, this.buildingHeigth +2, undefined);
     this.lake = new MyLake(this);
-    this.setUpdatePeriod(50);
+    this.setUpdatePeriod(200);
 
     this.initCameras();
 
@@ -119,6 +119,10 @@ export class MyScene extends CGFscene {
 
     if (this.gui.isKeyPressed("KeyD")) {
       this.heli.rotY -= rotationSpeed;
+    }
+
+    if (this.gui.isKeyPressed("KeyQ")) {
+      this.heli.flying = true;
     }
   }
 
@@ -195,7 +199,7 @@ export class MyScene extends CGFscene {
 
     this.setDefaultAppearance();
     
-    this.panorama.display();
+    //this.panorama.display();
 
     this.pushMatrix();
     this.translate(0, 10, 0);
@@ -206,7 +210,7 @@ export class MyScene extends CGFscene {
     this.pushMatrix();
     this.translate(0, 0, -10);
 
-    this.building.display();
+    //this.building.display();
 
     this.popMatrix();
 
@@ -217,13 +221,13 @@ export class MyScene extends CGFscene {
 
     this.pushMatrix();
     this.translate(0, 0, 30);
-    this.forest.display(); 
+    //this.forest.display(); 
     this.popMatrix();
     
     this.pushMatrix();
     this.translate(20, 0, -30);
 
-    this.lake.display();
+    //this.lake.display();
 
     this.popMatrix();
 
