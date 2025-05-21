@@ -12,28 +12,29 @@ export class MyFire extends CGFobject {
   }
 
   initGeometry() {
-    const N = 60; // mais triângulos para densidade
+    const N = 50; // número de chamas
     this.vertices = [];
     this.indices = [];
     this.texCoords = [];
   
     for (let i = 0; i < N; i++) {
       const angle = Math.random() * 2 * Math.PI;
-      const h = 1.2 + Math.random() * 2.5; // altura mais variada
-      const r = this.size * (0.3 + Math.random() * 0.7); // espalha mais
-      const w = 0.15 + Math.random() * 0.3;
   
+      const h = 0.6 + Math.random() * 0.6; // entre 0.6 e 1.2
+  
+      const r = this.size * (0.05 + Math.random() * 0.15);
       const cx = r * Math.cos(angle);
       const cz = r * Math.sin(angle);
   
+      const w = 0.05 + Math.random() * 0.1;
       const sideAngle = angle + Math.PI / 2;
       const wx = w * Math.cos(sideAngle);
       const wz = w * Math.sin(sideAngle);
   
       this.vertices.push(
-        cx, 0, cz,
-        cx, h, cz,
-        cx + wx, h / 2, cz + wz
+        cx, 0, cz,                    // base
+        cx, h, cz,                    // topo 
+        cx + wx, h * 0.5, cz + wz     // lateral
       );
   
       const base = i * 3;
@@ -44,6 +45,8 @@ export class MyFire extends CGFobject {
     this.primitiveType = this.scene.gl.TRIANGLES;
     this.initGLBuffers();
   }
+  
+  
   
 
   initShader() {
