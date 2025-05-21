@@ -58,7 +58,7 @@ export class MyScene extends CGFscene {
     this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, this.windowsLevel, this.windowTexture, [0.5, 0.5, 0.5, 1]);
     this.forest = new MyForest(this, this.forestCols, this.forestRows, this.forestSize); 
     this.heli = new MyHeli(this, undefined, this.buildingHeigth +2, undefined);
-    this.lake = new MyLake(this);
+    this.lake = new MyLake(this,12,100);
     this.setUpdatePeriod(50);
 
     this.initCameras();
@@ -221,14 +221,12 @@ export class MyScene extends CGFscene {
 
     this.pushMatrix();
     this.translate(0, 0, 30);
-    //this.forest.display(); 
+    this.forest.display(); 
     this.popMatrix();
     
     this.pushMatrix();
-    this.translate(20, 0, -30);
-
-    //this.lake.display();
-
+    this.translate(20, 0, -30);    
+    this.lake.display();
     this.popMatrix();
 
     this.pushMatrix();

@@ -1,71 +1,96 @@
+// MyLake.js
 import { CGFobject, CGFappearance, CGFshader, CGFtexture } from "../lib/CGF.js";
-import { MyPlane } from "./MyPlane.js";
 
 export class MyLake extends CGFobject {
-    constructor(scene) {
-        super(scene);
-        this.scene = scene;
+  constructor(scene, radius = 10, slices = 100) {
+    super(scene);
+    this.scene = scene;
+    this.radius = radius;
+    this.slices = slices;
 
-        // Plano com UV 0→20 para repetir a textura 20×20 vezes
-        this.plane = new MyPlane(scene, 50, 0, 20, 0, 20);
+    this.initGeometry();
+    this.initAppearance();
+  }
 
-        // Texturas
-        this.waterTex = new CGFtexture(scene, "textures/waterTex.jpg");
-        this.waterMap = new CGFtexture(scene, "textures/waterMap.jpg");
+  initGeometry() {
+    const { slices, radius } = this;
+    this.vertices = [];
+    this.indices  = [];
+    this.normals  = [];
+    this.texCoords= [];
 
-        // Forçar wrap na textura
-        this.waterTex.bind();
-        scene.gl.texParameteri(scene.gl.TEXTURE_2D, scene.gl.TEXTURE_WRAP_S, scene.gl.REPEAT);
-        scene.gl.texParameteri(scene.gl.TEXTURE_2D, scene.gl.TEXTURE_WRAP_T, scene.gl.REPEAT);
-        this.waterMap.bind();
-        scene.gl.texParameteri(scene.gl.TEXTURE_2D, scene.gl.TEXTURE_WRAP_S, scene.gl.REPEAT);
-        scene.gl.texParameteri(scene.gl.TEXTURE_2D, scene.gl.TEXTURE_WRAP_T, scene.gl.REPEAT);
+    // centro
+    this.vertices.push(0,0,0);
+    this.normals.push(0,1,0);
+    this.texCoords.push(0.5,0.5);
 
-        // Aparência
-        this.appearance = new CGFappearance(scene);
-        this.appearance.setAmbient   (0.1, 0.1, 0.3, 1);
-        this.appearance.setDiffuse   (0.2, 0.4, 0.7, 1);
-        this.appearance.setSpecular  (0.6, 0.6, 0.8, 1);
-        this.appearance.setShininess (50);
-        this.appearance.setTexture   (this.waterTex);
-        this.appearance.setTextureWrap('REPEAT','REPEAT');
+    // anel exterior
+    for (let i = 0; i <= slices; i++) {
+      const theta = (i / slices) * Math.PI * 2;
+      // ligeiro jitter para borda 
+      const r = radius * (0.9 + 0.1 * Math.random());
+      const x = r * Math.cos(theta);
+      const z = r * Math.sin(theta);
 
-        // Shader
-        this.shader = new CGFshader(
-            scene.gl,
-            "shaders/lake.vert",
-            "shaders/lake.frag"
-        );
-        this.shader.setUniformsValues({
-          uSampler:   0,
-          uSampler2:  1,
-          timeFactor: 0,
-          normScale:  1.0
-        });
+      this.vertices.push(x, 0, z);
+      this.normals.push(0,1,0);
+      this.texCoords.push(0.5 + 0.5 * (x/radius), 0.5 + 0.5 * (z/radius));
     }
 
-    update(t) {
-        this.shader.setUniformsValues({ timeFactor: t / 100 });
+    // índices em triângulos 
+    for (let i = 1; i <= slices; i++) {
+      this.indices.push(0, i, i+1);
     }
 
-    display() {
-        // Usa o shader animado
-        this.scene.setActiveShader(this.shader);
-        this.waterTex.bind(0);
-        this.waterMap.bind(1);
+    this.primitiveType = this.scene.gl.TRIANGLES;
+    this.initGLBuffers();
+  }
 
-        this.scene.pushMatrix();
-          // posiciona o lago no chão
-          this.scene.translate(10, 0.01, 10);
-          // roda para XZ
-          this.scene.rotate(-Math.PI / 2, 1, 0, 0);
-          // aumenta a área do lago (20×20 unidades)
-          this.scene.scale(20, 20, 1);
-          this.appearance.apply();
-          this.plane.display();
-        this.scene.popMatrix();
+  initAppearance() {
+    this.waterTex = new CGFtexture(this.scene, "textures/waterTex.jpg");
+    this.waterMap = new CGFtexture(this.scene, "textures/waterMap.jpg");
 
-        // volta ao shader padrão
-        this.scene.setActiveShader(this.scene.defaultShader);
-    }
+    // forçar wrap
+    [this.waterTex,this.waterMap].forEach(t => {
+      t.bind();
+      const gl = this.scene.gl;
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    });
+
+    this.appearance = new CGFappearance(this.scene);
+    this.appearance.setAmbient(0.1,0.1,0.3,1);
+    this.appearance.setDiffuse(0.2,0.4,0.7,1);
+    this.appearance.setSpecular(0.6,0.6,0.8,1);
+    this.appearance.setShininess(50);
+    this.appearance.setTexture(this.waterTex);
+    this.appearance.setTextureWrap('REPEAT','REPEAT');
+
+    this.shader = new CGFshader(
+      this.scene.gl,
+      "shaders/lake.vert",
+      "shaders/lake.frag"
+    );
+    this.shader.setUniformsValues({ uSampler:0, uSampler2:1, timeFactor:0, normScale:1.0 });
+  }
+
+  update(t) {
+    this.shader.setUniformsValues({ timeFactor: t/100 });
+  }
+
+  display() {
+    this.scene.setActiveShader(this.shader);
+    this.waterTex.bind(0);
+    this.waterMap.bind(1);
+
+    this.scene.pushMatrix();
+      
+      this.scene.translate(10, 0.01, 10);
+      this.scene.rotate(-Math.PI,1,0,0);
+      this.appearance.apply();
+      super.display();
+    this.scene.popMatrix();
+
+    this.scene.setActiveShader(this.scene.defaultShader);
+  }
 }

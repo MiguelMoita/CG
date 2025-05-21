@@ -1,12 +1,14 @@
 import { CGFobject } from "../lib/CGF.js";
 import { MyTree } from "./MyTree.js";
+import { MyFire } from "./MyFire.js";
 
 export class MyForest extends CGFobject {
-  constructor(scene, cols, rows, size) {
+  constructor(scene, cols, rows, size, fireProbability = 0.4) {
     super(scene);
     this.cols = cols;
     this.rows = rows;
     this.size = size;
+    this.fireProbability = fireProbability;
     this.generateForest();
   }
 
@@ -14,7 +16,7 @@ export class MyForest extends CGFobject {
   generateForest() {
     console.log("Generating forest with size: ", this.size);
     this.trees = [];
-    const { scene, cols, rows, size } = this;
+    const { scene, cols, rows, size,fireProbality } = this;
     
     // Define grid parameters
     const cellWidth = size / cols;
@@ -40,6 +42,12 @@ export class MyForest extends CGFobject {
         const angle = (Math.random() - 0.5) * 0.3;  // Small random tilt
 
         const sides = Math.floor(Math.random() * 5) + 4; // Random number of sides between 4 and 7
+        const layers = tree.canopies.length;
+        const canopyHeight = 1 + (layers - 1) * 0.6 + 0.7; // includes scale factor later
+        let fire = null;
+        if (Math.random() < this.fireProbability) {
+          fire = new MyFire(scene, 0, 0, scale);
+        }
 
         this.trees.push({
           obj: tree,
@@ -49,6 +57,8 @@ export class MyForest extends CGFobject {
           tiltX: tiltX,
           tiltZ: tiltZ,
           angle: 0,
+          fire,
+          canopyHeight,
           sides: sides
         });
       }
@@ -81,6 +91,14 @@ export class MyForest extends CGFobject {
       this.scene.rotate(tree.angle, 1, 0, 0);
       tree.obj.display();
       this.scene.popMatrix();
+
+      if (tree.fire) {
+        this.scene.pushMatrix();
+        this.scene.translate(tree.x, tree.canopyHeight * tree.scale, tree.z);
+        this.scene.scale(tree.scale, tree.scale, tree.scale);
+        tree.fire.display();
+        this.scene.popMatrix();
+      }
     }
   }
 }
