@@ -82,7 +82,6 @@ export class MyHeli extends CGFobject {
     this.scene.pushMatrix();
     // posição e orientação geral
     this.scene.translate(this.pos.x, this.pos.y, this.pos.z);
-    this.scene.scale(3,3,3);
     this.scene.rotate(this.rotY,0,1,0);
 
     // 1) Cabine

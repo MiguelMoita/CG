@@ -85,7 +85,7 @@ export class MyLake extends CGFobject {
 
     this.scene.pushMatrix();
       
-      this.scene.translate(10, 0.01, 10);
+      this.scene.translate(10, 0.1, 10);
       this.scene.rotate(-Math.PI,1,0,0);
       this.appearance.apply();
       super.display();

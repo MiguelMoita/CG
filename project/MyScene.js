@@ -199,7 +199,7 @@ export class MyScene extends CGFscene {
 
     this.setDefaultAppearance();
     
-    //this.panorama.display();
+    this.panorama.display();
 
     this.pushMatrix();
     this.translate(0, 10, 0);
@@ -210,7 +210,7 @@ export class MyScene extends CGFscene {
     this.pushMatrix();
     this.translate(0, 0, -10);
 
-    //this.building.display();
+    this.building.display();
 
     this.popMatrix();
 
