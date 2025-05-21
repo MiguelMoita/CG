@@ -59,7 +59,7 @@ export class MyScene extends CGFscene {
     this.forest = new MyForest(this, this.forestCols, this.forestRows, this.forestSize); 
     this.heli = new MyHeli(this, undefined, this.buildingHeigth +2, undefined);
     this.lake = new MyLake(this);
-    this.setUpdatePeriod(200);
+    this.setUpdatePeriod(50);
 
     this.initCameras();
 
