@@ -5,7 +5,7 @@ export class MyPanorama extends CGFobject {
     constructor(scene, texture) {
         super(scene);
         this.texture = texture;
-        this.sphere = new MySphere (scene, 64, 36);
+        this.sphere = new MySphere (scene, 50, 25);
         this.material = new CGFappearance(this.scene);
 
 

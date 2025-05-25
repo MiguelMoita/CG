@@ -96,8 +96,8 @@ export class MyScene extends CGFscene {
   }
   
   checkKeys() {
-    const heliSpeed = 0.5;
-    const rotationSpeed = 0.05;
+    const heliSpeed = 1;
+    const rotationSpeed = 0.1;
 
     const rotY = this.heli.rotY;
     const dx = Math.cos(-rotY);

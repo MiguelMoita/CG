@@ -66,7 +66,7 @@ export class MyHeli extends CGFobject {
 
   update(t) {
     // Hélices giram
-    const s1 = 0.015, s2 = -0.02;
+    const s1 = 0.025, s2 = -0.02;
     if(this.flying) {
       this.rotorAngle     = (t * s1) % (2*Math.PI);
       this.backRotorAngle = (t * s2) % (2*Math.PI);
