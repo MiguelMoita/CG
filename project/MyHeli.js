@@ -66,7 +66,7 @@ export class MyHeli extends CGFobject {
 
   update(t) {
     // Hélices giram
-    const s1 = 0.025, s2 = -0.02;
+    const s1 = 0.01, s2 = -0.02;
     if(this.flying) {
       this.rotorAngle     = (t * s1) % (2*Math.PI);
       this.backRotorAngle = (t * s2) % (2*Math.PI);
@@ -113,17 +113,29 @@ export class MyHeli extends CGFobject {
     // 4) Hélices superior
     this.rotorApp.apply();
     this.scene.pushMatrix();
-    this.scene.translate(0,1.8,0);
-    this.scene.rotate(this.rotorAngle,0,1,0);
+    this.scene.translate(0, 1.7, 0);
+    this.scene.rotate(this.rotorAngle, 0, 1, 0);
+
+    // First blade (along X axis, in XZ plane)
     this.scene.pushMatrix();
-    this.scene.scale(6,0.4,1);
+    this.scene.rotate(Math.PI / 2, 1, 0, 0); // Rotate to align with XZ plane
+    this.scene.scale(6, 0.4, 1);
     this.rotorBlade.display();
     this.scene.popMatrix();
+
+    // Second blade (along Z axis, in XZ plane, 90 degrees to the first)
+    this.scene.pushMatrix();
+    this.scene.rotate(Math.PI / 2, 0, 1, 0); // Rotate 90º around Y to align with Z axis 
+    this.scene.rotate(Math.PI / 2, 1, 0, 0); // Rotate to align with XZ plane
+    this.scene.scale(6, 0.4, 1);
+    this.rotorBlade.display();
+    this.scene.popMatrix();
+
     this.scene.popMatrix();
     
     // 5) Eixo da hélice
     this.scene.pushMatrix();
-    this.scene.translate(0, 2, 0); // Position at the top of the heli
+    this.scene.translate(0, 1.7, 0); // Position at the top of the heli
     this.scene.rotate(Math.PI/2, 1, 0, 0); // Rotate with the rotor
     this.scene.scale(0.08, 0.08, 0.6); // Thin and tall
     this.topRotorHolder.display();
