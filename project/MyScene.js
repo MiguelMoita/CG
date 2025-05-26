@@ -46,6 +46,8 @@ export class MyScene extends CGFscene {
     this.forestRows = 5;
     this.forestSize = 50;
 
+    this.flyingHeigth = 10;
+
     this.windowTexture = new CGFtexture(this, "textures/window.jpg");
     this.windowTexture2 = new CGFtexture(this, "textures/window2.png");
     this.windowTexture3 = new CGFtexture(this, "textures/window3.png");
