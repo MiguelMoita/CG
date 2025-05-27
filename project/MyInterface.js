@@ -33,8 +33,11 @@ export class MyInterface extends CGFinterface {
             this.updateTimeout = setTimeout(() => this.scene.updateForestColumns(), 200);
           });
 
-        var f2 = this.gui.addFolder('Helicopter');
-        f2.add(this.scene, 'flyingHeigth', 10, 20).name("Flying Heigth").bind(this.scene);
+          var f2 = this.gui.addFolder('Helicopter');
+          f2.add(this.scene, 'flyingHeigth', 10, 20)
+            .name("Flying Height")
+            .step(0.1)
+            .onChange(this.scene.updateFlyingHeight.bind(this.scene));
 
         this.initKeys();
 

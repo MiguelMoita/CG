@@ -9,7 +9,7 @@ import { CGFshader } from '../lib/CGF.js';
 import { MySign } from './MySign.js';
 
 export class MyBuilding extends CGFobject {
-    constructor(scene, width, levels, windows, windowTexture, color,useShader = true) {
+    constructor(scene, width, levels, windows, windowTexture, color,useShader = false) {
 
         super(scene);
         this.levels = levels;
@@ -128,7 +128,7 @@ export class MyBuilding extends CGFobject {
         // === Left Cube ===
         this.displayCube(-unitWidth, 0, 0, unitWidth, this.levels - 1);
         this.displayWindows(-unitWidth, this.levels - 1, unitWidth);
-        this.scene.setActiveShader(this.scene.defaultShader);
+        //this.scene.setActiveShader(this.scene.defaultShader);
 
         // === White top on Left Cube ===
         this.scene.pushMatrix();
@@ -144,7 +144,7 @@ export class MyBuilding extends CGFobject {
         this.displayWindows(unitWidth, this.levels - 1, unitWidth);
 
         // === White top on Right Cube ===
-        this.scene.setActiveShader(this.scene.defaultShader);
+        //this.scene.setActiveShader(this.scene.defaultShader);
 
         this.scene.pushMatrix();
         this.scene.translate(unitWidth, this.levels - 0.99, 0); // Move to top of right cube

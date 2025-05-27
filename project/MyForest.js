@@ -1,23 +1,25 @@
-import { CGFobject } from "../lib/CGF.js";
+import { CGFobject,CGFappearance } from "../lib/CGF.js";
 import { MyTree } from "./MyTree.js";
 import { MyFire } from "./MyFire.js";
 
 export class MyForest extends CGFobject {
-  constructor(scene, cols, rows, size, fireProbability = 0.4) {
+  constructor(scene, cols, rows, size, fireProbability = 0.0) {
     super(scene);
     this.cols = cols;
     this.rows = rows;
     this.size = size;
     this.fireProbability = fireProbability;
+    this.fireModel = new MyFire(scene, 0, 0, 1);
     this.generateForest();
+
   }
 
 
   generateForest() {
-    console.log("Generating forest with size: ", this.size);
     this.trees = [];
-    const { scene, cols, rows, size,fireProbality } = this;
-    
+    const { scene, cols, rows, size,fireProbability } = this;
+    this.materials();
+
     // Define grid parameters
     const cellWidth = size / cols;
     const cellHeight = size / rows;
@@ -27,7 +29,7 @@ export class MyForest extends CGFobject {
     // Generate trees in a grid with randomness
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
-        const tree = new MyTree(scene);
+        const tree = new MyTree(scene,this.trunkMaterial,this.leavesMaterial,this.shadowMaterial);
 
         const baseX = (col * cellWidth) - offsetX + (cellWidth / 2);
         const baseZ = (row * cellHeight) - offsetZ + (cellHeight / 2);
@@ -39,15 +41,12 @@ export class MyForest extends CGFobject {
 
         const tiltX = Math.random() - 0.5;
         const tiltZ = Math.random() - 0.5;
-        const angle = (Math.random() - 0.5) * 0.3;  // Small random tilt
+        const angle = (Math.random() - 0.5) * 0.3; 
 
         const sides = Math.floor(Math.random() * 5) + 4; // Random number of sides between 4 and 7
         const layers = tree.canopies.length;
-        const canopyHeight = 1 + (layers - 1) * 0.6 + 0.7; // includes scale factor later
-        let fire = null;
-        if (Math.random() < this.fireProbability) {
-          fire = new MyFire(scene, 0, 0, scale);
-        }
+        const canopyHeight = 1 + (layers - 1) * 0.6 + 0.7; 
+        const fire = Math.random() < this.fireProbability;
 
         this.trees.push({
           obj: tree,
@@ -83,6 +82,33 @@ export class MyForest extends CGFobject {
     this.generateForest();
   }
 
+
+  materials() {
+            this.leavesMaterial = new CGFappearance(this.scene);
+            this.leavesMaterial.setAmbient(0.1, 0.2, 0.1, 1);
+            this.leavesMaterial.setDiffuse(0.5, 0.7, 0.5, 1);
+            this.leavesMaterial.setSpecular(0.1, 0.1, 0.1, 1);
+            this.leavesMaterial.setShininess(10.0);
+            this.leavesMaterial.loadTexture('textures/leaves.jpeg');
+            this.leavesMaterial.setTextureWrap('REPEAT', 'REPEAT');
+    
+            // Textura e material do tronco
+            this.trunkMaterial = new CGFappearance(this.scene);
+            this.trunkMaterial.setAmbient(0.4, 0.2, 0.1, 1.0);
+            this.trunkMaterial.setDiffuse(0.5, 0.3, 0.1, 1.0);
+            this.trunkMaterial.setSpecular(0.1, 0.1, 0.1, 1.0);
+            this.trunkMaterial.setShininess(5.0);
+            this.trunkMaterial.loadTexture('textures/tronco.jpg');
+            this.trunkMaterial.setTextureWrap('REPEAT', 'REPEAT');
+    
+            this.shadowMaterial = new CGFappearance(this.scene);
+            this.shadowMaterial.setAmbient(0, 0, 0, 0);
+            this.shadowMaterial.setDiffuse(0, 0, 0, 0);
+            this.shadowMaterial.setSpecular(0, 0, 0, 0);
+            this.shadowMaterial.setShininess(0.5);
+            this.shadowMaterial.loadTexture('textures/shadow.png');
+            this.shadowMaterial.setTextureWrap('REPEAT', 'REPEAT');
+  }
   display() {
     for (let tree of this.trees) {
       this.scene.pushMatrix();
@@ -96,7 +122,7 @@ export class MyForest extends CGFobject {
         this.scene.pushMatrix();
         this.scene.translate(tree.x, (tree.canopyHeight - 0.5) * tree.scale, tree.z);
         this.scene.scale(tree.scale, tree.scale, tree.scale);
-        tree.fire.display();
+        this.fireModel.display();
         this.scene.popMatrix();
       }
     }

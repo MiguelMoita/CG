@@ -4,38 +4,16 @@ import { MyPyramid } from './MyPyramid.js';
 import { MyPlane } from './MyPlane.js';
 
 export class MyTree extends CGFobject {
-    constructor(scene) {
+    constructor(scene,trunkMaterial, leavesMaterial,shadowMaterial) {
         super(scene);
 
-        this.trunk = new MyCilinder(scene, 6, 6); // Tronco
+        this.trunk = new MyCilinder(scene, 4, 1); // Tronco
         this.canopies = [];
         this.shadow = new MyPlane(scene, 4); // Sombra
-
-        // Textura e material das folhas
-        this.leavesMaterial = new CGFappearance(scene);
-        this.leavesMaterial.setAmbient(0.1, 0.2, 0.1, 1);
-        this.leavesMaterial.setDiffuse(0.5, 0.7, 0.5, 1);
-        this.leavesMaterial.setSpecular(0.1, 0.1, 0.1, 1);
-        this.leavesMaterial.setShininess(10.0);
-        this.leavesMaterial.loadTexture('textures/leaves.jpeg');
-        this.leavesMaterial.setTextureWrap('REPEAT', 'REPEAT');
-
-        // Textura e material do tronco
-        this.trunkMaterial = new CGFappearance(scene);
-        this.trunkMaterial.setAmbient(0.4, 0.2, 0.1, 1.0);
-        this.trunkMaterial.setDiffuse(0.5, 0.3, 0.1, 1.0);
-        this.trunkMaterial.setSpecular(0.1, 0.1, 0.1, 1.0);
-        this.trunkMaterial.setShininess(5.0);
-        this.trunkMaterial.loadTexture('textures/tronco.jpg');
-        this.trunkMaterial.setTextureWrap('REPEAT', 'REPEAT');
-
-        this.shadowMaterial = new CGFappearance(scene);
-        this.shadowMaterial.setAmbient(0, 0, 0, 0);
-        this.shadowMaterial.setDiffuse(0, 0, 0, 0);
-        this.shadowMaterial.setSpecular(0, 0, 0, 0);
-        this.shadowMaterial.setShininess(0.5);
-        this.shadowMaterial.loadTexture('textures/shadow.png');
-        this.shadowMaterial.setTextureWrap('REPEAT', 'REPEAT');
+        this.trunkMaterial = trunkMaterial;
+        this.leavesMaterial = leavesMaterial;
+        this.shadowMaterial = shadowMaterial;
+       
 
 
         // Criar de 3 a 5 camadas de copa (pirâmides)

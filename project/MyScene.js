@@ -100,6 +100,7 @@ export class MyScene extends CGFscene {
   checkKeys() {
     const heliSpeed = 1;
     const rotationSpeed = 0.1;
+    const verticalSpeed = 0.5;
 
     const rotY = this.heli.rotY;
     const dx = Math.cos(-rotY);
@@ -126,7 +127,15 @@ export class MyScene extends CGFscene {
     if (this.gui.isKeyPressed("KeyQ")) {
       this.heli.flying = true;
     }
+
+      if (this.gui.isKeyPressed("KeyP")) {
+        this.heli.pos.y += verticalSpeed;
+      }
+  
+      if (this.gui.isKeyPressed("KeyL")) {
+        this.heli.pos.y -= verticalSpeed;
   }
+}
 
   
   update(t) {
@@ -188,6 +197,12 @@ export class MyScene extends CGFscene {
     this.forest.updateSize(this.forestSize);
   }
 
+  updateFlyingHeight() {
+    if (this.heli) {
+      this.heli.pos.y = this.flyingHeigth;
+    }
+  }
+  
   display() {
     this.gl.viewport(0, 0, this.gl.canvas.width, this.gl.canvas.height);
     this.gl.clear(this.gl.COLOR_BUFFER_BIT | this.gl.DEPTH_BUFFER_BIT);
