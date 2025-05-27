@@ -23,6 +23,8 @@ export class MyHeli extends CGFobject {
     this.topRotorHolder = new MyCilinder(scene, 16, 1);
     this.backRotorHolder = new MyCilinder(scene, 16, 1);
     this.flying = false;
+    this.tilt = 0;
+    this.velocity = 0;
 
     // Estado animável
     this.rotorAngle    = 0;
@@ -83,6 +85,7 @@ export class MyHeli extends CGFobject {
     // posição e orientação geral
     this.scene.translate(this.pos.x, this.pos.y, this.pos.z);
     this.scene.rotate(this.rotY,0,1,0);
+    this.scene.rotate(this.tilt, 0, 0, 1); // tilt along X axis
 
     // 1) Cabine
     this.scene.pushMatrix();

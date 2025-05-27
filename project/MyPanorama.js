@@ -28,9 +28,9 @@ export class MyPanorama extends CGFobject {
 
         // Attach the sphere center to the camera
         this.scene.translate(
-            this.scene.camera.position[0],
-            this.scene.camera.position[1],
-            this.scene.camera.position[2]
+            this.scene.heli.pos.x,
+            this.scene.heli.pos.y,
+            this.scene.heli.pos.z
         );
         this.scene.scale(200, 200, 200);
         this.scene.rotate(-Math.PI / 2, 1, 0, 0);
