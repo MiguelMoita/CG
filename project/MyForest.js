@@ -3,7 +3,7 @@ import { MyTree } from "./MyTree.js";
 import { MyFire } from "./MyFire.js";
 
 export class MyForest extends CGFobject {
-  constructor(scene, cols, rows, size, fireProbability = 0.0) {
+  constructor(scene, cols, rows, size, fireProbability = 0.4) {
     super(scene);
     this.cols = cols;
     this.rows = rows;
@@ -117,14 +117,18 @@ export class MyForest extends CGFobject {
       this.scene.rotate(tree.angle, 1, 0, 0);
       tree.obj.display();
       this.scene.popMatrix();
+    }
 
-      if (tree.fire) {
+    this.scene.setActiveShader(this.fireModel.shader);
+    for (let tree of this.trees) {
+      if (!tree.fire) continue;
         this.scene.pushMatrix();
-        this.scene.translate(tree.x, (tree.canopyHeight - 0.5) * tree.scale, tree.z);
-        this.scene.scale(tree.scale, tree.scale, tree.scale);
-        this.fireModel.display();
+          this.scene.translate(tree.x, (tree.canopyHeight - 0.5) * tree.scale, tree.z);
+          this.scene.scale(tree.scale, tree.scale, tree.scale);
+          this.fireModel.display();
         this.scene.popMatrix();
       }
+      this.scene.setActiveShader(this.scene.defaultShader);
     }
   }
-}
+
