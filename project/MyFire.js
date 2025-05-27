@@ -12,7 +12,7 @@ export class MyFire extends CGFobject {
   }
 
   initGeometry() {
-    const N = 50; // número de chamas
+    const N = 15; // Número de chamas
     this.vertices = [];
     this.indices = [];
     this.texCoords = [];
@@ -63,10 +63,8 @@ export class MyFire extends CGFobject {
   }
 
   display() {
-    this.scene.setActiveShader(this.shader);
     this.scene.pushMatrix();
       super.display();
     this.scene.popMatrix();
-    this.scene.setActiveShader(this.scene.defaultShader);
   }
 }
