@@ -48,6 +48,8 @@ export class MyScene extends CGFscene {
 
     this.flyingHeigth = 20;
     this.heliTakingOff = false;
+    this.heliReturning = false;
+    this.heliBasePos = { x: 0, y: this.buildingHeigth + 1.2, z: -10 };
 
     this.windowTexture = new CGFtexture(this, "textures/window.jpg");
     this.windowTexture2 = new CGFtexture(this, "textures/window2.png");
@@ -60,7 +62,7 @@ export class MyScene extends CGFscene {
     this.panorama = new MyPanorama(this, this.earthTexture);
     this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, this.windowsLevel, this.windowTexture, [0.5, 0.5, 0.5, 1]);
     this.forest = new MyForest(this, this.forestCols, this.forestRows, this.forestSize); 
-    this.heli = new MyHeli(this, undefined, this.buildingHeigth +2, undefined);
+    this.heli = new MyHeli(this, undefined, this.buildingHeigth + 1.2, undefined);
     this.lake = new MyLake(this,12,100);
     this.setUpdatePeriod(50);
 
@@ -100,7 +102,6 @@ export class MyScene extends CGFscene {
   
   checkKeys() {
     const rotationSpeed = 0.1;
-    const verticalSpeed = 0.5;
     const maxTilt = Math.PI / 16; // maximum tilt angle
     const tiltSpeed = 0.03; 
 
@@ -109,7 +110,7 @@ export class MyScene extends CGFscene {
     const accel = 0.1;       // Acceleration per frame
     const decel = 0.05;      // Deceleration per frame
 
-    if (!this.heliTakingOff && this.heli.flying) {
+    if (!this.heliTakingOff && this.heli.flying && !this.heliReturning) {
       if (this.gui.isKeyPressed("KeyW")) {
           this.heli.velocity = Math.max(this.heli.velocity - accel, -maxSpeed);
           this.heli.tilt = Math.max(this.heli.tilt - tiltSpeed, -maxTilt);
@@ -142,7 +143,7 @@ export class MyScene extends CGFscene {
     }
     
     if (this.gui.isKeyPressed("KeyL")) {
-      this.heli.pos.y += verticalSpeed;
+      this.heliReturning = true;
     }
 
     if (this.gui.isKeyPressed("KeyP")) {
@@ -173,7 +174,7 @@ export class MyScene extends CGFscene {
 
 
     if (this.heliTakingOff) {
-        const speed = 0.2; // Adjust for how fast you want the heli to rise
+        const speed = 0.3; // Adjust for how fast you want the heli to rise
         if (Math.abs(this.heli.pos.y - this.flyingHeigth) < speed) {
             this.heli.pos.y = this.flyingHeigth;
             this.heliTakingOff = false;
@@ -182,6 +183,54 @@ export class MyScene extends CGFscene {
         } else if (this.heli.pos.y > this.flyingHeigth) {
             this.heli.pos.y -= speed;
         }
+    }
+
+    if (this.heliReturning) {
+      const base = this.heliBasePos;
+      const pos = this.heli.pos;
+      const speed = 0.7; // movement speed
+      const rotSpeed = 0.08; // rotation speed
+
+      // 1. Compute target angle to base
+      const dx = base.x - pos.x;
+      const dz = base.z - pos.z;
+      const targetRotY = Math.atan2(dx, dz) - Math.PI / 2; 
+
+      // 2. Rotate towards base
+      let angleDiff = targetRotY - this.heli.rotY;
+      // Normalize angle to [-PI, PI]
+      angleDiff = Math.atan2(Math.sin(angleDiff), Math.cos(angleDiff));
+      if (Math.abs(angleDiff) > 0.01) {
+          this.heli.rotY += Math.sign(angleDiff) * Math.min(rotSpeed, Math.abs(angleDiff));
+      } else {
+          this.heli.rotY = targetRotY;
+      }
+
+      const distXZ = Math.hypot(dx, dz);
+      const epsilon = 0.2;
+
+      // Only move if not at target
+      if (distXZ > epsilon) {
+          // Only move forward if facing the target (angleDiff is small)
+          if (Math.abs(angleDiff) < 0.2) {
+              this.heli.pos.x += speed * Math.cos(this.heli.rotY);
+              this.heli.pos.z -= speed * Math.sin(this.heli.rotY);
+          }
+      } else {
+          this.heli.pos.x = base.x;
+          this.heli.pos.z = base.z;
+      }
+
+      // 4. Descend vertically to base Y after reaching XZ
+      if (this.heli.pos.x === base.x && this.heli.pos.z === base.z) {
+          if (Math.abs(pos.y - base.y) > speed) {
+              this.heli.pos.y += (pos.y < base.y ? speed : -speed);
+          } else {
+              this.heli.pos.y = base.y;
+              this.heliReturning = false;
+              this.heli.flying = false;
+          }
+      }
     }
 
     // Update panorama position to follow camera
@@ -238,6 +287,7 @@ export class MyScene extends CGFscene {
   }
 
   resetHeliPosition() {
+    // Set these to your desired base values
     this.heli.pos.x = 0;
     this.heli.pos.y = this.buildingHeigth + 2;
     this.heli.pos.z = -10;
@@ -246,6 +296,7 @@ export class MyScene extends CGFscene {
     this.heli.tilt = 0;
     this.heli.flying = false;
     this.heliTakingOff = false;
+    this.heliReturning = false;
 }
   
   display() {
