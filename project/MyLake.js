@@ -102,7 +102,6 @@ export class MyLake extends CGFobject {
       this.appearance.apply();
       super.display();
     this.scene.popMatrix();
-
     this.scene.setActiveShader(this.scene.defaultShader);
   }
 }
