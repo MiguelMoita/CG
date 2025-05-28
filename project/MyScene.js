@@ -47,6 +47,8 @@ export class MyScene extends CGFscene {
     this.forestSize = 50;
 
     this.flyingHeigth = 20;
+    this.speedFactor = 1.0;
+
     this.heliGoingCruise = false;
     this.heliReturning = false;
     this.heliBasePos = { x: 0, y: this.buildingHeigth + 1.2, z: -10 };
@@ -101,12 +103,12 @@ export class MyScene extends CGFscene {
   }
   
   checkKeys() {
-    const rotationSpeed = 0.1;
-    const heightSpeed = 0.5;
+    const rotationSpeed = 0.1 *this.speedFactor;
+    const heightSpeed = 0.5 * this.speedFactor; 
     const maxTilt = Math.PI / 16; // maximum tilt angle
     const tiltSpeed = 0.03; 
 
-    const maxSpeed = 1;      // Maximum speed
+    const maxSpeed = 1 *this.speedFactor;      // Maximum speed
     const accel = 0.1;       // Acceleration per frame
     const decel = 0.05;      // Deceleration per frame
 
