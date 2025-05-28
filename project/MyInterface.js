@@ -33,11 +33,13 @@ export class MyInterface extends CGFinterface {
             this.updateTimeout = setTimeout(() => this.scene.updateForestColumns(), 200);
           });
 
-          var f2 = this.gui.addFolder('Helicopter');
-          f2.add(this.scene, 'flyingHeigth', 10, 20)
+        var f2 = this.gui.addFolder('Helicopter');
+        f2.add(this.scene, 'flyingHeigth', 10, 20)
             .name("Flying Height")
             .step(0.1)
             .onChange(this.scene.updateFlyingHeight.bind(this.scene));
+
+        f2.add(this.scene, 'speedFactor', 0.1, 3.0).name("SpeedFactor").step(0.1);
 
         this.initKeys();
 
@@ -53,6 +55,10 @@ export class MyInterface extends CGFinterface {
 
         // create a named array to store which keys are being pressed
         this.activeKeys = {};
+
+        document.addEventListener("keydown", this.processKeyDown.bind(this));
+        document.addEventListener("keyup", this.processKeyUp.bind(this));
+
     }
     processKeyDown(event) {
         // called when a key is pressed down
