@@ -56,9 +56,6 @@ export class MyInterface extends CGFinterface {
         // create a named array to store which keys are being pressed
         this.activeKeys = {};
 
-        document.addEventListener("keydown", this.processKeyDown.bind(this));
-        document.addEventListener("keyup", this.processKeyUp.bind(this));
-
     }
     processKeyDown(event) {
         // called when a key is pressed down
