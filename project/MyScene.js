@@ -102,6 +102,7 @@ export class MyScene extends CGFscene {
   
   checkKeys() {
     const rotationSpeed = 0.1;
+    const heightSpeed = 0.5;
     const maxTilt = Math.PI / 16; // maximum tilt angle
     const tiltSpeed = 0.03; 
 
@@ -141,6 +142,14 @@ export class MyScene extends CGFscene {
 
       if (this.gui.isKeyPressed("KeyD")) {
         this.heli.rotY -= rotationSpeed;
+      }
+
+      if (this.gui.isKeyPressed("KeyI")) {
+        this.heli.pos.y += heightSpeed;
+      }
+
+      if (this.gui.isKeyPressed("KeyJ")) {
+        this.heli.pos.y -= heightSpeed;
       }
     
     }
