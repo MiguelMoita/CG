@@ -98,7 +98,6 @@ export class MyLake extends CGFobject {
     this.waterMap.bind(1);
 
     this.scene.pushMatrix();
-      this.scene.translate(20, 0.02, -2);
       this.scene.rotate(-Math.PI, 1, 0, 0);
       this.appearance.apply();
       super.display();
