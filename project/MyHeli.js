@@ -1,5 +1,5 @@
 // MyHeli.js
-import { CGFobject, CGFappearance } from '../lib/CGF.js';
+import { CGFobject, CGFappearance, CGFtexture } from '../lib/CGF.js';
 import { MyCilinder } from './MyCilinder.js';
 import { MyCone } from './MyCone.js';      
 import { MyDoublePlane } from './MyDoublePlane.js';   
@@ -22,6 +22,7 @@ export class MyHeli extends CGFobject {
     this.bucket = new MyCilinder(scene,16,1);
     this.topRotorHolder = new MyCilinder(scene, 16, 1);
     this.backRotorHolder = new MyCilinder(scene, 16, 1);
+    this.water = new MyCilinder(scene, 16, 1);
     this.flying = false;
     this.tilt = 0;
     this.velocity = 0;
@@ -65,6 +66,14 @@ export class MyHeli extends CGFobject {
     this.skidApp = new CGFappearance(this.scene);
     this.skidApp.setAmbient(0.2,0.2,0.2,1);
     this.skidApp.setDiffuse(0.6,0.6,0.6,1);
+
+    this.waterApp = new CGFappearance(this.scene);
+    this.waterApp.setAmbient(0.1, 0.1, 0.3, 1);
+    this.waterApp.setDiffuse(0.2, 0.4, 0.7, 1);
+    this.waterApp.setSpecular(0.6, 0.6, 0.8, 1);
+    this.waterApp.setShininess(50);
+    this.waterApp.setTexture(new CGFtexture(this.scene, "textures/waterTex.jpg"));
+    this.waterApp.setTextureWrap("REPEAT", "REPEAT");
   }
 
   update(t) {
@@ -205,10 +214,17 @@ export class MyHeli extends CGFobject {
         this.skidBar.display();
       this.scene.popMatrix();
     });
-    
-    
-    
-    
+
+
+    if (this.hasWater) {
+      this.scene.pushMatrix();
+      this.waterApp.apply();
+      this.scene.translate(0, legY - 1.575, 0);
+      this.scene.rotate(-Math.PI/2,1,0,0);
+      this.scene.scale(0.26, 0.26, 0.28);
+      this.water.display();
+      this.scene.popMatrix();
+    }
 
     this.scene.popMatrix();
   }
