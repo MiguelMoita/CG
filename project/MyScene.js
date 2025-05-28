@@ -294,6 +294,10 @@ export class MyScene extends CGFscene {
 
   updateBuildingHeigth() {
     this.building.updateHeight(this.buildingHeigth + 1);
+    this.heliBasePos.y = this.buildingHeigth + 2.2;
+    if (!this.heli.flying) {
+      this.heli.pos.y = this.heliBasePos.y;
+    }
   }
 
   updateBuildingWidth() {
