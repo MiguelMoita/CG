@@ -25,6 +25,7 @@ export class MyHeli extends CGFobject {
     this.flying = false;
     this.tilt = 0;
     this.velocity = 0;
+    this.hasWater = false;
 
     // Estado animável
     this.rotorAngle    = 0;

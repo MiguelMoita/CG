@@ -47,7 +47,7 @@ export class MyScene extends CGFscene {
     this.forestSize = 50;
 
     this.flyingHeigth = 20;
-    this.heliTakingOff = false;
+    this.heliGoingCruise = false;
     this.heliReturning = false;
     this.heliBasePos = { x: 0, y: this.buildingHeigth + 1.2, z: -10 };
 
@@ -105,12 +105,15 @@ export class MyScene extends CGFscene {
     const maxTilt = Math.PI / 16; // maximum tilt angle
     const tiltSpeed = 0.03; 
 
-
     const maxSpeed = 1;      // Maximum speed
     const accel = 0.1;       // Acceleration per frame
     const decel = 0.05;      // Deceleration per frame
 
-    if (!this.heliTakingOff && this.heli.flying && !this.heliReturning) {
+    const lakeX = 40;    // Center X (adjust to your lake's position)
+    const lakeZ = -28;   // Center Z
+    const lakeRadius = 10; // Should match your MyLake radius
+
+    if (!this.heliGoingCruise && this.heli.flying && !this.heliReturning && !this.heliWatering && !this.heliOnTheWater) {
       if (this.gui.isKeyPressed("KeyW")) {
           this.heli.velocity = Math.max(this.heli.velocity - accel, -maxSpeed);
           this.heli.tilt = Math.max(this.heli.tilt - tiltSpeed, -maxTilt);
@@ -143,12 +146,21 @@ export class MyScene extends CGFscene {
     }
     
     if (this.gui.isKeyPressed("KeyL")) {
-      this.heliReturning = true;
+      if (this.heli.pos.x >= lakeX - lakeRadius &&
+          this.heli.pos.x <= lakeX + lakeRadius &&
+          this.heli.pos.z >= lakeZ - lakeRadius &&
+          this.heli.pos.z <= lakeZ + lakeRadius) {
+            this.heliWatering = true;
+      }
+      else {
+        this.heliReturning = true;
+      }
     }
 
     if (this.gui.isKeyPressed("KeyP")) {
-      this.heliTakingOff = true;
+      this.heliGoingCruise = true;
       this.heli.flying = true;
+      this.heliOnTheWater = false;
     }
 
     if (this.gui.isKeyPressed("KeyR")) {
@@ -173,11 +185,11 @@ export class MyScene extends CGFscene {
     this.heli.pos.z += this.heli.velocity * Math.sin(rotY);
 
 
-    if (this.heliTakingOff) {
+    if (this.heliGoingCruise) {
         const speed = 0.3; // Adjust for how fast you want the heli to rise
         if (Math.abs(this.heli.pos.y - this.flyingHeigth) < speed) {
             this.heli.pos.y = this.flyingHeigth;
-            this.heliTakingOff = false;
+            this.heliGoingCruise = false;
         } else if (this.heli.pos.y < this.flyingHeigth) {
             this.heli.pos.y += speed;
         } else if (this.heli.pos.y > this.flyingHeigth) {
@@ -231,7 +243,18 @@ export class MyScene extends CGFscene {
               }
           }
       }
-
+      if (this.heliWatering) {
+        if (this.heli.pos.y > 1.5) {
+          this.heli.pos.y -= 0.3;
+        }
+        else {
+          this.heli.hasWater = true;
+          this.heliWatering = false;
+          this.heliOnTheWater = true;
+          this.heli.velocity = 0;
+          this.heli.pos.y = 1.2; 
+        }
+      }
     // Update panorama position to follow camera
     if (this.panorama) {
       this.panorama.updatePosition(
@@ -294,8 +317,10 @@ export class MyScene extends CGFscene {
     this.heli.velocity = 0;
     this.heli.tilt = 0;
     this.heli.flying = false;
-    this.heliTakingOff = false;
+    this.heliGoingCruise = false;
     this.heliReturning = false;
+    this.heli.hasWater = false;
+    this.heliWatering = false;
 }
   
   display() {
@@ -333,7 +358,7 @@ export class MyScene extends CGFscene {
     this.popMatrix();
     
     this.pushMatrix();
-    this.translate(20, 0, -30);    
+    this.translate(40, 0.02, -28);    
     this.lake.display();
     this.popMatrix();
 
