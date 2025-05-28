@@ -28,6 +28,10 @@ export class MyHeli extends CGFobject {
     this.velocity = 0;
     this.hasWater = false;
 
+    this.waterDrops = []; // Array to hold active water drops
+    this.dropRadius = 0.12; // Size of each drop
+    this.dropSpeed = 0.5;
+
     // Estado animável
     this.rotorAngle    = 0;
     this.backRotorAngle= 0;
@@ -83,11 +87,54 @@ export class MyHeli extends CGFobject {
       this.rotorAngle     = (t * s1) % (2*Math.PI);
       this.backRotorAngle = (t * s2) % (2*Math.PI);
     }
+
+    for (const drop of this.waterDrops) {
+      if (!drop.active) continue;
+      drop.y += drop.vy;
+      drop.x += drop.vx;
+      drop.z += drop.vz;
+      drop.vy -= 0.03; // gravity
+      // Deactivate drop if it hits the ground (y <= 0)
+      if (drop.y <= 0) {
+        drop.y = 0;
+        drop.active = false;
+      }
+    }
     
   }
 
   getPosition() {
     return [this.pos.x, this.pos.y, this.pos.z];
+  }
+
+  throwWater() {
+    // Create several drops with random horizontal offsets
+    for (let i = 0; i < 8; i++) {
+      const angle = (2 * Math.PI * i) / 8;
+      this.waterDrops.push({
+        x: this.pos.x,
+        y: this.pos.y - 1.6, // Adjust to bucket bottom
+        z: this.pos.z,
+        vy: -this.dropSpeed * (0.8 + 0.4 * Math.random()), // Randomize speed a bit
+        vx: Math.cos(angle) * 0.05,
+        vz: Math.sin(angle) * 0.05,
+        active: true
+      });
+    }
+    this.hasWater = false; // Optionally, empty the bucket
+  }
+
+  displayWaterDrops() {
+    for (const drop of this.waterDrops) {
+      if (!drop.active) continue;
+      this.scene.pushMatrix();
+      this.waterApp.apply();
+      this.scene.translate(drop.x, drop.y, drop.z);
+      this.scene.scale(this.dropRadius, this.dropRadius, this.dropRadius);
+      if (!this.dropSphere) this.dropSphere = new MySphereOut(this.scene, 10, 10);
+      this.dropSphere.display();
+      this.scene.popMatrix();
+    }
   }
 
   display() {
@@ -225,7 +272,6 @@ export class MyHeli extends CGFobject {
       this.water.display();
       this.scene.popMatrix();
     }
-
     this.scene.popMatrix();
   }
 }

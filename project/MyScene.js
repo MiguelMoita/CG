@@ -149,7 +149,8 @@ export class MyScene extends CGFscene {
       if (this.heli.pos.x >= lakeX - lakeRadius &&
           this.heli.pos.x <= lakeX + lakeRadius &&
           this.heli.pos.z >= lakeZ - lakeRadius &&
-          this.heli.pos.z <= lakeZ + lakeRadius) {
+          this.heli.pos.z <= lakeZ + lakeRadius &&
+          this.heli.velocity == 0) {
             this.heliWatering = true;
       }
       else {
@@ -158,13 +159,21 @@ export class MyScene extends CGFscene {
     }
 
     if (this.gui.isKeyPressed("KeyP")) {
-      this.heliGoingCruise = true;
-      this.heli.flying = true;
-      this.heliOnTheWater = false;
+      if (!this.heliReturning && !this.heliWatering) {
+        this.heliGoingCruise = true;
+        this.heli.flying = true;
+        this.heliOnTheWater = false;
+      }
     }
 
     if (this.gui.isKeyPressed("KeyR")) {
       this.resetHeliPosition();
+    }
+
+    if (this.gui.isKeyPressed("KeyO")) {
+      if (this.heli.hasWater) {
+        this.heli.throwWater();
+      }
     }
 }
 
@@ -346,9 +355,7 @@ export class MyScene extends CGFscene {
 
     this.pushMatrix();
     this.translate(0, 0, -10);
-
     this.building.display();
-
     this.popMatrix();
 
 
@@ -364,8 +371,8 @@ export class MyScene extends CGFscene {
 
     this.pushMatrix();
     this.heli.display();
+    this.heli.displayWaterDrops();
     this.popMatrix();
-
 
     this.popMatrix();
   }
