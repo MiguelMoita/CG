@@ -186,52 +186,51 @@ export class MyScene extends CGFscene {
     }
 
     if (this.heliReturning) {
-      const base = this.heliBasePos;
-      const pos = this.heli.pos;
-      const speed = 0.7; // movement speed
-      const rotSpeed = 0.08; // rotation speed
+          const base = this.heliBasePos;
+          const pos = this.heli.pos;
+          const speed = 0.7;
+          const epsilon = 0.7;
 
-      // 1. Compute target angle to base
-      const dx = base.x - pos.x;
-      const dz = base.z - pos.z;
-      const targetRotY = Math.atan2(dx, dz) - Math.PI / 2; 
+          // 1. Instantly face the base
+          const dx = base.x - pos.x;
+          const dz = base.z - pos.z;
+          const targetRotY = Math.atan2(dx, dz) - Math.PI / 2;
+          let atXZ = false;
+          let atRot = false;
 
-      // 2. Rotate towards base
-      let angleDiff = targetRotY - this.heli.rotY;
-      // Normalize angle to [-PI, PI]
-      angleDiff = Math.atan2(Math.sin(angleDiff), Math.cos(angleDiff));
-      if (Math.abs(angleDiff) > 0.01) {
-          this.heli.rotY += Math.sign(angleDiff) * Math.min(rotSpeed, Math.abs(angleDiff));
-      } else {
-          this.heli.rotY = targetRotY;
-      }
-
-      const distXZ = Math.hypot(dx, dz);
-      const epsilon = 0.2;
-
-      // Only move if not at target
-      if (distXZ > epsilon) {
-          // Only move forward if facing the target (angleDiff is small)
-          if (Math.abs(angleDiff) < 0.2) {
+          // 2. Move horizontally to base XZ
+          const distXZ = Math.hypot(dx, dz);
+          if (distXZ > epsilon) {
+              this.heli.rotY = targetRotY; // Instantly face base
               this.heli.pos.x += speed * Math.cos(this.heli.rotY);
               this.heli.pos.z -= speed * Math.sin(this.heli.rotY);
-          }
-      } else {
-          this.heli.pos.x = base.x;
-          this.heli.pos.z = base.z;
-      }
-
-      // 4. Descend vertically to base Y after reaching XZ
-      if (this.heli.pos.x === base.x && this.heli.pos.z === base.z) {
-          if (Math.abs(pos.y - base.y) > speed) {
-              this.heli.pos.y += (pos.y < base.y ? speed : -speed);
+              this.heli.tilt = -Math.PI / 16;
           } else {
-              this.heli.pos.y = base.y;
-              this.heliReturning = false;
-              this.heli.flying = false;
+              // Snap to base XZ
+              this.heli.pos.x = base.x;
+              this.heli.pos.z = base.z;
+              atXZ = true;
+          }
+
+          // 3. Once at XZ, rotate smoothly to rotY = 0
+          if (atXZ) {
+              this.heli.rotY = 0;
+              this.heli.tilt = 0;
+              atRot = true;
+          }
+
+          // 4. Once facing forward, descend to base Y
+          if (atXZ && atRot) {
+              if (Math.abs(pos.y - base.y) > speed) {
+                  this.heli.pos.y += (pos.y < base.y ? speed : -speed);
+              } else {
+                  this.heli.pos.y = base.y;
+                  this.heliReturning = false;
+                  this.heli.flying = false;
+                  this.heli.velocity = 0;
+              }
           }
       }
-    }
 
     // Update panorama position to follow camera
     if (this.panorama) {
@@ -289,7 +288,7 @@ export class MyScene extends CGFscene {
   resetHeliPosition() {
     // Set these to your desired base values
     this.heli.pos.x = 0;
-    this.heli.pos.y = this.buildingHeigth + 2;
+    this.heli.pos.y = this.buildingHeigth + 1.2;
     this.heli.pos.z = -10;
     this.heli.rotY = 0;
     this.heli.velocity = 0;
@@ -327,10 +326,6 @@ export class MyScene extends CGFscene {
 
     this.popMatrix();
 
-
-    this.pushMatrix();
-    this.translate(0, 0, 30);
-    this.popMatrix();
 
     this.pushMatrix();
     this.translate(0, 0, 30);
