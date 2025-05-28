@@ -21,7 +21,6 @@ export class MyFire extends CGFobject {
       // Ângulo base da chama
       const angle = Math.random() * 2 * Math.PI;
 
-      // Ângulo de rotação extra para variar a orientação da chama
       const extraAngle = (Math.random() - 0.5) * Math.PI; // entre -90º e +90º
       const finalAngle = angle + extraAngle;
 
@@ -49,7 +48,7 @@ export class MyFire extends CGFobject {
       this.indices.push(base + 2, base + 1, base);
 
       this.texCoords.push(0, 0, 0, 1, 1, 1);
-      this.texCoords.push(0, 0, 0, 1, 1, 1); // opcional, repete para manter o array correto
+      this.texCoords.push(0, 0, 0, 1, 1, 1); 
     }
 
     this.primitiveType = this.scene.gl.TRIANGLES;

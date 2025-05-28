@@ -13,11 +13,17 @@ uniform float timeFactor;
 varying float vHeight;
 
 void main() {
-    // anima “dançando” no eixo Y
-    vec4 pos = vec4(aVertexPosition,1.0);
-    float flick = sin(timeFactor + pos.y*5.0)*0.1;
-    pos.x += flick;
-    pos.z += flick;
-    vHeight = pos.y;
-    gl_Position = uPMatrix * uMVMatrix * pos;
+    float freq = 2.0;
+    float ampH = 0.5;
+    float ampV = 0.3;
+    float phase = aVertexPosition.x * 5.0 + aVertexPosition.z * 5.0;
+
+float offsetX = sin(timeFactor * 10.0) * 0.5 * aVertexPosition.y;
+float offsetY = cos(timeFactor * 10.0) * 0.3 * aVertexPosition.y;
+
+    vec3 displacedPosition = aVertexPosition + vec3(offsetX, offsetY, 0.0);
+
+    vHeight = displacedPosition.y;
+
+    gl_Position = uPMatrix * uMVMatrix * vec4(displacedPosition, 1.0);
 }
