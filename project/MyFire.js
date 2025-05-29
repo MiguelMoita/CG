@@ -68,7 +68,7 @@ export class MyFire extends CGFobject {
   }
 
   update(t) {
-    this.shader.setUniformsValues({ timeFactor: t/200 });
+    this.shader.setUniformsValues({ timeFactor: t/ 100 % 100 });
   }
 
   display() {
