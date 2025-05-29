@@ -59,6 +59,7 @@ export class MyLake extends CGFobject {
     this.waterTex = new CGFtexture(this.scene, "textures/waterTex.jpg");
     this.waterMap = new CGFtexture(this.scene, "textures/waterMap.jpg");
     [this.waterTex, this.waterMap].forEach(tex => {
+      if (!tex || !tex.texture) return; // só tenta se existir e estiver carregada
       const gl = this.scene.gl;
       tex.bind();
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
@@ -74,7 +75,6 @@ export class MyLake extends CGFobject {
     this.appearance.setTexture(this.waterTex);
     this.appearance.setTextureWrap("REPEAT","REPEAT");
 
-    // shader de ondulação
     this.shader = new CGFshader(
       this.scene.gl,
       "shaders/lake.vert",
@@ -84,12 +84,27 @@ export class MyLake extends CGFobject {
       uSampler:   0,
       uSampler2:  1,
       timeFactor: 0,
-      normScale:  0.05  
+      normScale:  0.05,
+      Direction1: [ -0.2, 0.0, -0.7 ],
+      Direction2: [  1.0, 0.0,  0.0 ],
+      Direction3: [ -0.5, 0.0,  0.5 ],
+      WaveLength1: 4.5,
+      WaveLength2: 3.0,
+      WaveLength3: 1.8,
+      WaveHeight1: 0.07,
+      WaveHeight2: 0.05,
+      WaveHeight3: 0.04,
+      Steepness1: 0.3,
+      Steepness2: 0.3,
+      Steepness3: 0.4,
+      TimeShift1: 1.0,
+      TimeShift2: 1.0,
+      TimeShift3: 1.0
     });
   }
 
   update(t) {
-    this.shader.setUniformsValues({ timeFactor: t / 1000 });
+    this.shader.setUniformsValues({ timeFactor: t / 100 % 100 });
   }
 
   display() {
