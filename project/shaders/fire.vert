@@ -18,8 +18,8 @@ void main() {
     float ampV = 0.3;
     float phase = aVertexPosition.x * 5.0 + aVertexPosition.z * 5.0;
 
-    float offsetX = sin(timeFactor * 10.0) * 0.5 * aVertexPosition.y;
-    float offsetY = cos(timeFactor * 10.0) * 0.3 * aVertexPosition.y;
+    float offsetX = sin(timeFactor * 5.0) * 0.5 * aVertexPosition.y;
+    float offsetY = cos(timeFactor * 5.0) * 0.3 * aVertexPosition.y;
 
     vec3 displacedPosition = aVertexPosition + vec3(offsetX, offsetY, 0.0);
 

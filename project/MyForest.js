@@ -41,7 +41,7 @@ export class MyForest extends CGFobject {
 
         const tiltX = Math.random() - 0.5;
         const tiltZ = Math.random() - 0.5;
-        const angle = (Math.random() - 0.5) * 0.3; 
+        const angle = (Math.random() - 0.5) * 0.1; 
 
         const sides = Math.floor(Math.random() * 5) + 4; // Random number of sides between 4 and 7
         const layers = tree.canopies.length;
@@ -55,8 +55,8 @@ export class MyForest extends CGFobject {
           scale: scale,
           tiltX: tiltX,
           tiltZ: tiltZ,
-          angle: 0,
-          fire,
+          angle: angle,
+          fire: fire,
           canopyHeight,
           sides: sides
         });

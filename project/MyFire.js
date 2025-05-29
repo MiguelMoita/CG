@@ -9,6 +9,7 @@ export class MyFire extends CGFobject {
     this.size = size;
     this.initGeometry();
     this.initShader();
+    this.timeOffset = Math.random() * 10000;
   }
 
   initGeometry() {
@@ -68,7 +69,8 @@ export class MyFire extends CGFobject {
   }
 
   update(t) {
-    this.shader.setUniformsValues({ timeFactor: t/ 100 % 100 });
+    const realTime = (t+ this.timeOffset) / 50;
+    this.shader.setUniformsValues({ timeFactor: realTime/ 100 % 100 });
   }
 
   display() {
