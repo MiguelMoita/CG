@@ -123,7 +123,7 @@ export class MyForest extends CGFobject {
     for (let tree of this.trees) {
       if (!tree.fire) continue;
         this.scene.pushMatrix();
-          this.scene.translate(tree.x, (tree.canopyHeight - 0.5) * tree.scale, tree.z);
+          this.scene.translate(tree.x, (tree.canopyHeight - 1) * tree.scale, tree.z);
           this.scene.scale(tree.scale, tree.scale, tree.scale);
           this.fireModel.display();
         this.scene.popMatrix();

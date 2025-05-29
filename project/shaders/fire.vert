@@ -14,14 +14,22 @@ varying float vHeight;
 
 void main() {
     float freq = 2.0;
-    float ampH = 0.5;
-    float ampV = 0.3;
-    float phase = aVertexPosition.x * 5.0 + aVertexPosition.z * 5.0;
+    float ampH = 0.18;
+    float ampV = 0.09;
+    float ampGrow = 3.0;
+    float phase = aVertexPosition.x * 7.0 + aVertexPosition.z * 11.0;
 
-    float offsetX = sin(timeFactor * 10.0) * 0.5 * aVertexPosition.y;
-    float offsetY = cos(timeFactor * 10.0) * 0.3 * aVertexPosition.y;
+    // Oscilação horizontal
+    float offsetX = sin(timeFactor * freq + phase) * ampH * aVertexPosition.y;
+    // Oscilação vertical
+    float offsetY = cos(timeFactor * freq + phase + 1.0) * ampV * aVertexPosition.y;
 
-    vec3 displacedPosition = aVertexPosition + vec3(offsetX, offsetY, 0.0);
+    float grow = 1.0 + ampGrow * (0.5 + 0.5 * sin(timeFactor * 1.5 + phase));
+    vec3 displacedPosition = aVertexPosition;
+
+    displacedPosition.y *= grow;
+
+    displacedPosition += vec3(offsetX, offsetY, 0.0);
 
     vHeight = displacedPosition.y;
 

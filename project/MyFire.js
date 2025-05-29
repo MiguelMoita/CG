@@ -24,13 +24,13 @@ export class MyFire extends CGFobject {
       const extraAngle = (Math.random() - 0.5) * Math.PI; // entre -90º e +90º
       const finalAngle = angle + extraAngle;
 
-      const h = 0.6 + Math.random() * 0.6; // entre 0.6 e 1.2
+      const h = 2 + Math.random() * 1.2; // entre 0.6 e 1.2
 
       const r = this.size * (0.05 + Math.random() * 0.15);
       const cx = r * Math.cos(finalAngle);
       const cz = r * Math.sin(finalAngle);
 
-      const w = 0.05 + Math.random() * 0.1;
+      const w = 0.45 + Math.random() * 0.1;
       const sideAngle = finalAngle + Math.PI / 2;
       const wx = w * Math.cos(sideAngle);
       const wz = w * Math.sin(sideAngle);

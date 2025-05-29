@@ -5,8 +5,10 @@ precision mediump float;
 varying float vHeight;
 
 void main() {
-    vec3 c = mix(vec3(1.0,0.2,0.0), vec3(1.0,1.0,0.0), clamp(vHeight/1.2, 0.0, 1.0));
+    float MaxHeight = 3.0;
     
-    float a = 1.0 - smoothstep(0.0, 1.2, vHeight);
+    float t = clamp(vHeight/(MaxHeight*1.0), 0.0, 1.0);
+    vec3 c = mix(vec3(1.0,0.3,0.0), vec3(1.0,1.0,0.0), t);
+    float a = 1.0 - smoothstep(0.0, MaxHeight, vHeight);
     gl_FragColor = vec4(c, a);
 }
