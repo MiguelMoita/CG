@@ -10,6 +10,7 @@ export class MyTerrain extends CGFobject {
     this.grassTex = new CGFtexture(scene, 'textures/grassTex.jpg');
     this.waterTex = new CGFtexture(scene, 'textures/waterTex.jpg');
     this.maskTex  = new CGFtexture(scene, 'textures/mask.png');
+    this.waterMap = new CGFtexture(scene, 'textures/waterMap.jpg');
 
     this.initGeometry();
     this.initShader();
@@ -53,10 +54,12 @@ export class MyTerrain extends CGFobject {
     );
     // liga os três samplers
     this.shader.setUniformsValues({
-      uGrass:    0,
-      uWater:    1,
-      uMask:     2,
-      timeFactor: 0,
+        uGrass: 0,
+        uWater: 1,
+        uMask: 2,
+        uWaterMap: 3,
+        normScale: 2,
+        timeFactor: 0,
       // parâmetros de onda (exemplo)
       dir1:       [1,0,0],
       wl1:        12.0,
@@ -81,6 +84,7 @@ export class MyTerrain extends CGFobject {
     this.grassTex.bind(0);
     this.waterTex.bind(1);
     this.maskTex .bind(2);
+    this.waterMap.bind(3); 
 
     super.display();
 
