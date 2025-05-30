@@ -26,7 +26,7 @@ export class MyHeli extends CGFobject {
     this.flying = false;
     this.tilt = 0;
     this.velocity = 0;
-    this.hasWater = false;
+    this.hasWater = 0;
 
     this.waterDrops = []; // Array to hold active water drops
     this.dropRadius = 0.12; // Size of each drop
@@ -93,14 +93,25 @@ export class MyHeli extends CGFobject {
       drop.y += drop.vy;
       drop.x += drop.vx;
       drop.z += drop.vz;
-      drop.vy -= 0.03; // gravity
-      // Deactivate drop if it hits the ground (y <= 0)
+      drop.vy -= 0.03;
+      for (const tree of this.scene.forest.trees) {
+        if (!tree.fire) continue;
+        const dx = drop.x - tree.x;
+        const dz = drop.z - tree.z - 30;
+        const dist = Math.sqrt(dx*dx + dz*dz);
+        const hitRadius = tree.scale; // Adjust as needed
+
+        if (dist < hitRadius && drop.y <= tree.canopyHeight) {
+          tree.fire = false;
+          tree.fireModel = null;
+           // Deactivate the drop
+        }
+      }
       if (drop.y <= 0) {
-        drop.y = 0;
-        drop.active = false;
+        drop.active = false; // Deactivate the drop when it hits the ground
       }
     }
-    
+    this.waterDrops = this.waterDrops.filter(drop => drop.active);
   }
 
   getPosition() {
@@ -121,7 +132,7 @@ export class MyHeli extends CGFobject {
         active: true
       });
     }
-    this.hasWater = false; // Optionally, empty the bucket
+    this.hasWater--;
   }
 
   displayWaterDrops() {
@@ -263,7 +274,7 @@ export class MyHeli extends CGFobject {
     });
 
 
-    if (this.hasWater) {
+    if (this.hasWater > 0) {
       this.scene.pushMatrix();
       this.waterApp.apply();
       this.scene.translate(0, legY - 1.575, 0);
