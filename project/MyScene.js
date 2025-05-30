@@ -6,6 +6,7 @@ import { MyGround } from "./MyGround.js";
 import { MyHeli } from './MyHeli.js';
 import { MyForest } from "./MyForest.js";
 import { MyLake } from "./MyLake.js";
+import { MyTerrain } from './MyTerrain.js';
 
 /**
  * MyScene
@@ -59,15 +60,14 @@ export class MyScene extends CGFscene {
     this.windowTextures = [this.windowTexture, this.windowTexture2, this.windowTexture3];
     this.windowsIDs = { 'Metal Window': 0, 'Blue Window': 1, 'Wooden Window': 2 };  
     this.earthTexture = new CGFtexture(this, "textures/background.jpg");
-    this.groundTexture = new CGFtexture(this, "textures/ground.jpg");
+    this.grassTexture = new CGFtexture(this, "textures/grassTex.jpg");
     this.ground = new MyGround(this, this.groundTexture);
     this.panorama = new MyPanorama(this, this.earthTexture);
     this.building = new MyBuilding(this, this.buildingWidth, this.buildingHeigth, this.windowsLevel, this.windowTexture, [0.5, 0.5, 0.5, 1]);
     this.forest = new MyForest(this, this.forestCols, this.forestRows, this.forestSize); 
     this.heli = new MyHeli(this, undefined, this.buildingHeigth + 1.2, undefined);
-    this.lake = new MyLake(this,12,100);
+    this.terrain = new MyTerrain(this, 400, 200);
     this.setUpdatePeriod(50);
-
     this.initCameras();
 
   }
@@ -192,7 +192,6 @@ export class MyScene extends CGFscene {
   update(t) {
     this.checkKeys();
     this.heli.update(t);
-    this.lake.update(t);
     this.forest.fireModel.update(t);
     
     const heliPos = this.heli.getPosition();
@@ -366,7 +365,7 @@ export class MyScene extends CGFscene {
     this.pushMatrix();
     this.translate(0, 10, 0);
 
-    this.ground.display();
+    this.terrain.display();
 
 
     this.pushMatrix();
@@ -378,11 +377,6 @@ export class MyScene extends CGFscene {
     this.pushMatrix();
     this.translate(0, 0, 30);
     this.forest.display(); 
-    this.popMatrix();
-    
-    this.pushMatrix();
-    this.translate(40, 0.02, -28);    
-    this.lake.display();
     this.popMatrix();
 
     this.pushMatrix();
