@@ -127,8 +127,8 @@ export class MyForest extends CGFobject {
           this.scene.scale(tree.scale, tree.scale, tree.scale);
           this.fireModel.display();
         this.scene.popMatrix();
-      }
-      this.scene.setActiveShader(this.scene.defaultShader);
     }
+    this.scene.setActiveShader(this.scene.defaultShader);
   }
+}
 

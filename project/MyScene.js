@@ -182,7 +182,7 @@ export class MyScene extends CGFscene {
     }
 
     if (this.gui.isKeyPressed("KeyO")) {
-      if (this.heli.hasWater) {
+      if (this.heli.hasWater > 0 && !this.heliWatering && !this.heliReturning && !this.heliGoingCruise && !this.heliOnTheWater) {
         this.heli.throwWater();
       }
     }
@@ -269,7 +269,7 @@ export class MyScene extends CGFscene {
           this.heli.pos.y -= 0.3;
         }
         else {
-          this.heli.hasWater = true;
+          this.heli.hasWater = 100;
           this.heliWatering = false;
           this.heliOnTheWater = true;
           this.heli.velocity = 0;
@@ -344,7 +344,7 @@ export class MyScene extends CGFscene {
     this.heli.flying = false;
     this.heliGoingCruise = false;
     this.heliReturning = false;
-    this.heli.hasWater = false;
+    this.heli.hasWater = 0;
     this.heliWatering = false;
 }
   
