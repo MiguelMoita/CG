@@ -5,7 +5,6 @@ import { MyPlane } from "./MyPlane.js";
 import { MyGround } from "./MyGround.js";
 import { MyHeli } from './MyHeli.js';
 import { MyForest } from "./MyForest.js";
-import { MyLake } from "./MyLake.js";
 import { MyTerrain } from './MyTerrain.js';
 
 /**
@@ -47,7 +46,7 @@ export class MyScene extends CGFscene {
     this.forestRows = 5;
     this.forestSize = 50;
 
-    this.flyingHeigth = 20;
+    this.flyingHeigth = 25;
     this.speedFactor = 1.0;
 
     this.heliGoingCruise = false;
@@ -259,7 +258,7 @@ export class MyScene extends CGFscene {
           this.building.setShowDown(true);
           // 4. Once facing forward, descend to base Y
           if (atXZ && atRot) {
-              if (Math.abs(pos.y - base.y) > speed) {
+              if (Math.abs(pos.y - base.y) > 0.3) {
                   this.heli.pos.y += (pos.y < base.y ? 0.3 : -0.3);
               } else {
                   this.heli.pos.y = base.y;

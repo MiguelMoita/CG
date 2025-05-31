@@ -34,7 +34,7 @@ export class MyInterface extends CGFinterface {
           });
 
         var f2 = this.gui.addFolder('Helicopter');
-        f2.add(this.scene, 'flyingHeigth', 10, 20)
+        f2.add(this.scene, 'flyingHeigth', 10, 30)
             .name("Flying Height")
             .step(0.1)
             .onChange(this.scene.updateFlyingHeight.bind(this.scene));

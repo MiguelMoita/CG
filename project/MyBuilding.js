@@ -7,6 +7,7 @@ import { CGFappearance } from '../lib/CGF.js';
 import { CGFtexture } from "../lib/CGF.js";
 import { CGFshader } from '../lib/CGF.js';
 import { MySign } from './MySign.js';
+import { MySphereOut } from './MySphereOut.js';
 
 export class MyBuilding extends CGFobject {
     constructor(scene, width, levels, windows, windowTexture, color,useShader = false) {
@@ -56,8 +57,7 @@ export class MyBuilding extends CGFobject {
         this.brickTexture = new CGFtexture(scene, "textures/wall.jpg");
         this.brickNormal = new CGFtexture(scene, "textures/tijolo.jpg"); 
 
-
-    
+        this.cornerLight = new MySphereOut(scene, 8, 8);
     }
 
     displayCube(x, y, z, width, height) {
@@ -175,10 +175,15 @@ export class MyBuilding extends CGFobject {
         this.scene.rotate(-Math.PI / 2, 1, 0, 0); // deita o plano para ficar plano XZ
         this.scene.scale(unitWidth, unitWidth, 1); // ajusta ao tamanho do topo
 
-        if (this.showUP) {
-            this.up.apply();
+        let useAlt = false;
+        if (this.showUP || this.showDown) {
+            const t = performance.now() / 1000; // seconds
+            useAlt = Math.floor(t) % 2 === 1; // true for 0.5s, false for 0.5s
         }
-        else if (this.showDown) {
+
+        if (this.showUP && useAlt) {
+            this.up.apply();
+        } else if (this.showDown && useAlt) {
             this.down.apply();
         } else {
             this.h.apply();
@@ -186,6 +191,50 @@ export class MyBuilding extends CGFobject {
         this.topQuad.display();
 
         this.scene.popMatrix();
+        
+        const lightActive = this.showUP || this.showDown;
+        const lightSize = unitWidth * 0.03;
+        const y = this.levels;
+        const positions = [
+            [ unitWidth/2 - lightSize/2, y,  unitWidth/2 - lightSize/2], // Front right
+            [-unitWidth/2 + lightSize/2, y,  unitWidth/2 - lightSize/2], // Front left
+            [ unitWidth/2 - lightSize/2, y, -unitWidth/2 + lightSize/2], // Back right
+            [-unitWidth/2 + lightSize/2, y, -unitWidth/2 + lightSize/2], // Back left
+        ];
+        const baseShininess = 0;
+        const maxShininess = 50;
+        let pulse = 0;
+        if (lightActive) {
+            const t = performance.now() / 1000;
+            pulse = 0.5 + 0.5 * Math.sin(t * 6); // 0 to 1 to 0
+        }
+
+        for (const [x, y, z] of positions) {
+            this.scene.pushMatrix();
+            this.scene.translate(x, y, z);
+            this.scene.scale(lightSize, lightSize, lightSize);
+
+            const tempApp = new CGFappearance(this.scene);
+            // Always blue base
+            tempApp.setAmbient(0.1, 0.1, 0.1, 1);
+            tempApp.setDiffuse(0.2, 0.2, 0.2, 1);
+            tempApp.setSpecular(0.2, 0.2, 0.2, 1);
+
+            // Pulse yellow emission and shininess
+            if (lightActive && pulse > 0.01) {
+                tempApp.setEmission(0.8*pulse, 0.8*pulse, 0.3* pulse, 1); // yellow emission
+                tempApp.setShininess(baseShininess + (maxShininess - baseShininess) * pulse);
+            } else {
+                tempApp.setEmission(0, 0, 0, 1);
+                tempApp.setShininess(baseShininess);
+            }
+
+            tempApp.apply();
+            this.cornerLight.display();
+            this.scene.popMatrix();
+        }
+
+
 
         // === PORTA NO CENTER CUBE ===
         this.scene.pushMatrix();
