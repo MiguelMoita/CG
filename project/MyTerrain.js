@@ -58,16 +58,15 @@ export class MyTerrain extends CGFobject {
         uWater: 1,
         uMask: 2,
         uWaterMap: 3,
-        normScale: 8,
+        normScale: 2,
         timeFactor: 0,
     });
   }
 
   
   update(t) {
-    const realTime = (t+ this.timeOffset) / 50;
-    this.shader.setUniformsValues({ timeFactor: realTime/ 100 % 100 });
-  }
+    this.shader.setUniformsValues({ timeFactor: t / 500 % 100 });
+}
 
   display() {
     // bind das texturas
