@@ -190,13 +190,13 @@ export class MyHeli extends CGFobject {
     this.cabin.display();
     this.scene.popMatrix();
 
-    // 1.6) Vidro azul translúcido
-  this.scene.pushMatrix();
-  this.scene.translate(0.5, 0.7, 0); 
-  this.scene.scale(1.2, 0.7, 0.7); 
-  this.glassApp.apply();
-  this.cabin.display();
-  this.scene.popMatrix();
+    // 1.2) Vidro azul translúcido
+    this.scene.pushMatrix();
+    this.scene.translate(0.5, 0.7, 0); 
+    this.scene.scale(1.2, 0.7, 0.7); 
+    this.glassApp.apply();
+    this.cabin.display();
+    this.scene.popMatrix();
     // 2) Nariz cónico
     this.scene.pushMatrix();
     this.scene.translate(1.3,0.5,0);
