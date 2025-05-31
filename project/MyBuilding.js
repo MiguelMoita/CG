@@ -18,6 +18,8 @@ export class MyBuilding extends CGFobject {
         this.color = color;
         this.windows = windows;
         this.useShader = useShader;
+        this.showUP = false;
+        this.showDown = false;
 
 
         this.cube = new MyUnitCube(scene);
@@ -26,10 +28,13 @@ export class MyBuilding extends CGFobject {
 
         this.door = new MyDoor(scene, new CGFtexture(scene, 'textures/door.jpg'));
         this.sign = new MySign(scene, new CGFtexture(scene, 'textures/bombeiros.jpg'));
-        this.elipse = new CGFappearance(scene);
-        this.elipse.setTexture(new CGFtexture(scene, "textures/elipse.jpg"))
+
         this.h = new CGFappearance(scene);
         this.h.setTexture(new CGFtexture(scene, "textures/H.jpg"));
+        this.up = new CGFappearance(scene);
+        this.up.setTexture(new CGFtexture(scene, "textures/UP.jpg"));
+        this.down = new CGFappearance(scene);
+        this.down.setTexture(new CGFtexture(scene, "textures/DOWN.jpg"));
 
         // Create a material for the building
         this.material = new CGFappearance(scene);
@@ -118,6 +123,14 @@ export class MyBuilding extends CGFobject {
         this.windowQuad.updateTexture(texture);
     }
 
+    setShowUP(show) {
+        this.showUP = show;
+    }
+
+    setShowDown(show) {
+        this.showDown = show;
+    }
+
     display() {
         const unitWidth = this.width / 3;
 
@@ -162,13 +175,14 @@ export class MyBuilding extends CGFobject {
         this.scene.rotate(-Math.PI / 2, 1, 0, 0); // deita o plano para ficar plano XZ
         this.scene.scale(unitWidth, unitWidth, 1); // ajusta ao tamanho do topo
 
-        this.elipse.apply();
-        this.topQuad.display();
-
-        // Pequeno deslocamento para evitar z-fighting
-        this.scene.translate(0, 0, 0.01);
-        this.scene.scale(0.5, 0.5, 1);
-        this.h.apply();
+        if (this.showUP) {
+            this.up.apply();
+        }
+        else if (this.showDown) {
+            this.down.apply();
+        } else {
+            this.h.apply();
+        }
         this.topQuad.display();
 
         this.scene.popMatrix();
