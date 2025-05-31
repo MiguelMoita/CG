@@ -11,7 +11,7 @@ varying vec2 vTextureCoord;
 
 void main() {
     // Lê as texturas
-    vec4 grass = texture2D(uGrass, vTextureCoord * 8.0);
+    vec4 grass = texture2D(uGrass, vTextureCoord);
     vec2 waterUV = vTextureCoord + vec2(timeFactor * 0.02, 0.0);
     vec4 water = texture2D(uWater, waterUV);
 

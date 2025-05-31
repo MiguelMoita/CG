@@ -65,11 +65,17 @@ export class MyTerrain extends CGFobject {
 
   
   update(t) {
-    this.shader.setUniformsValues({ timeFactor: t / 500 % 100 });
+    this.shader.setUniformsValues({ timeFactor: t / 1000 % 100 });
 }
 
   display() {
-    // bind das texturas
+     const gl = this.scene.gl;
+    if (this.grassTex.texture) {
+        gl.bindTexture(gl.TEXTURE_2D, this.grassTex.texture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    }
+
     this.scene.setActiveShader(this.shader);
     this.grassTex.bind(0);
     this.waterTex.bind(1);
