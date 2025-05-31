@@ -25,7 +25,7 @@ export class MyFire extends CGFobject {
       const extraAngle = (Math.random() - 0.5) * Math.PI; // entre -90º e +90º
       const finalAngle = angle + extraAngle;
 
-      const h = 2 + Math.random() * 1.2; // entre 0.6 e 1.2
+      const h = 0.35 + Math.random() * 0.6; // entre 0.6 e 1.2
 
       const r = this.size * (0.05 + Math.random() * 0.15);
       const cx = r * Math.cos(finalAngle);
@@ -69,8 +69,7 @@ export class MyFire extends CGFobject {
   }
 
   update(t) {
-    const realTime = (t+ this.timeOffset) / 50;
-    this.shader.setUniformsValues({ timeFactor: realTime/ 100 % 100 });
+    this.shader.setUniformsValues({ timeFactor: t/ 2000 % 100 });
   }
 
   display() {
