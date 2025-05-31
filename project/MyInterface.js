@@ -22,6 +22,7 @@ export class MyInterface extends CGFinterface {
         f0.add(this.scene, 'buildingHeigth', 1, 9).name("Building Floors").step(1).onChange(this.scene.updateBuildingHeigth.bind(this.scene));
         f0.add(this.scene, 'windowsLevel', 2, 5).name("No of Windows").step(1).onChange(this.scene.updateWindows.bind(this.scene));
         f0.add(this.scene, 'selectedWindow', this.scene.windowsIDs).name('Window Texture').onChange(this.scene.updateWindowTexture.bind(this.scene));
+         f0.addColor(this.scene, 'buildingColor').name('Building Color').onChange(this.scene.updateBuildingColor.bind(this.scene));
 
         var f1 = this.gui.addFolder('Forest');
         f1.add(this.scene, 'forestCols', 5, 20).name("Forest Columns").step(1).onChange(() => {

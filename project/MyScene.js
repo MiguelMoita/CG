@@ -41,6 +41,7 @@ export class MyScene extends CGFscene {
     this.buildingHeigth = 6;
     this.windowsLevel = 2;
     this.selectedWindow = 0;
+    this.buildingColor = [0,0,0];
 
     this.forestCols = 4;
     this.forestRows = 5;
@@ -318,6 +319,11 @@ export class MyScene extends CGFscene {
     const selectedWindowIndex = this.selectedWindow;
     const newTexture = this.windowTextures[selectedWindowIndex]
     this.building.updateWindowTexture(newTexture);
+  }
+
+  updateBuildingColor() {
+    const [r, g, b] = this.buildingColor.map(v => v / 255);
+    this.building.setColor(r, g, b); // Implement setColor in MyBuilding
   }
 
   updateForestColumns() {
