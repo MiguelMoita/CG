@@ -99,7 +99,7 @@ export class MyScene extends CGFscene {
   }
   
   initCameras() {
-    this.camera = new CGFcamera(0.4, 0.1, 10000, vec3.fromValues(100, 100, 100), vec3.fromValues(0, 10, 0));
+    this.camera = new CGFcamera(0.4, 0.1, 10000, vec3.fromValues(-70, 100, 150), vec3.fromValues(0, 10, 0));
   }
   
   checkKeys() {
@@ -112,9 +112,10 @@ export class MyScene extends CGFscene {
     const accel = 0.1;       // Acceleration per frame
     const decel = 0.05;      // Deceleration per frame
 
-    const lakeX = 40;    // Center X (adjust to your lake's position)
-    const lakeZ = -28;   // Center Z
-    const lakeRadius = 10; // Should match your MyLake radius
+    const lakeXMin = 47;
+    const lakeXMax = 73;
+    const lakeZMin = -32;
+    const lakeZMax = 27;
 
     if (!this.heliGoingCruise && this.heli.flying && !this.heliReturning && !this.heliWatering && !this.heliOnTheWater) {
       if (this.gui.isKeyPressed("KeyW")) {
@@ -157,10 +158,10 @@ export class MyScene extends CGFscene {
     }
     
     if (this.gui.isKeyPressed("KeyL")) {
-      if (this.heli.pos.x >= lakeX - lakeRadius &&
-          this.heli.pos.x <= lakeX + lakeRadius &&
-          this.heli.pos.z >= lakeZ - lakeRadius &&
-          this.heli.pos.z <= lakeZ + lakeRadius &&
+      if (this.heli.pos.x >= lakeXMin &&
+          this.heli.pos.x <= lakeXMax &&
+          this.heli.pos.z >= lakeZMin &&
+          this.heli.pos.z <= lakeZMax &&
           this.heli.velocity == 0) {
             this.heliWatering = true;
       }
