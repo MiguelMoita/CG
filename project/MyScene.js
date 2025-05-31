@@ -358,6 +358,9 @@ export class MyScene extends CGFscene {
     this.heliReturning = false;
     this.heli.hasWater = 0;
     this.heliWatering = false;
+    this.heliOnTheWater = false;
+    this.building.setShowUP(false);
+    this.building.setShowDown(false);
 }
   
   display() {
