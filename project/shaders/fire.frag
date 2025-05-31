@@ -9,6 +9,6 @@ void main() {
     
     float t = clamp(vHeight/(MaxHeight*1.0), 0.0, 1.0);
     vec3 c = mix(vec3(1.0,0.3,0.0), vec3(1.0,1.0,0.0), t);
-    float a = 1.0 - 0.7 * t; // mais opaco no topo
+    float a = 1.0 - 0.7 * t; 
     gl_FragColor = vec4(c, a);
 }
