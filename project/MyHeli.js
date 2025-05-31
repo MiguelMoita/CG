@@ -80,6 +80,10 @@ export class MyHeli extends CGFobject {
     this.waterApp.setTextureWrap("REPEAT", "REPEAT");
   }
 
+  turn(v) {
+    this.rotY += v;
+  }
+
   update(t) {
     // Hélices giram
     const s1 = 0.01, s2 = -0.02;

@@ -139,11 +139,11 @@ export class MyScene extends CGFscene {
       }
 
       if (this.gui.isKeyPressed("KeyA")) {
-        this.heli.rotY += rotationSpeed;
+        this.heli.turn(rotationSpeed);
       }
 
       if (this.gui.isKeyPressed("KeyD")) {
-        this.heli.rotY -= rotationSpeed;
+        this.heli.turn(-rotationSpeed);
       }
 
       if (this.gui.isKeyPressed("KeyI")) {
