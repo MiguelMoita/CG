@@ -99,7 +99,7 @@ export class MyScene extends CGFscene {
   }
   
   initCameras() {
-    this.camera = new CGFcamera(0.4, 0.1, 10000, vec3.fromValues(-70, 100, 150), vec3.fromValues(0, 10, 0));
+    this.camera = new CGFcamera(0.4, 0.1, 10000, vec3.fromValues(-70, 100, 200), vec3.fromValues(0, 10, 0));
   }
   
   checkKeys() {
@@ -192,7 +192,6 @@ export class MyScene extends CGFscene {
 
   
   update(t) {
-    this.heli.hasWater = true;
     this.checkKeys();
     this.heli.update(t);
     this.forest.fireModel.update(t);

@@ -17,7 +17,7 @@ export class MyForest extends CGFobject {
 
   generateForest() {
     this.trees = [];
-    const { scene, cols, rows, size,fireProbability } = this;
+    const { scene, cols, rows, size, fireProbability } = this;
 
     // Define grid parameters
     const cellWidth = size / cols;
@@ -45,7 +45,7 @@ export class MyForest extends CGFobject {
         const sides = Math.floor(Math.random() * 5) + 4; // Random number of sides between 4 and 7
         const layers = tree.canopies.length;
         const canopyHeight = 1 + (layers - 1) * 0.6 + 0.7; 
-        const fire = Math.random() < this.fireProbability;
+        const fire = Math.random() < fireProbability;
 
         const texIdx = Math.floor(Math.random() * this.treeTextures.length);
         const colIdx = Math.floor(Math.random() * this.treeColors.length);
