@@ -165,6 +165,7 @@ export class MyScene extends CGFscene {
             this.heliWatering = true;
       }
       else {
+        if (!this.heliGoingCruise)
         this.heliReturning = true;
       }
     }
@@ -206,10 +207,14 @@ export class MyScene extends CGFscene {
 
 
     if (this.heliGoingCruise) {
+        if (this.heli.pos.x <= 10) {
+          this.building.setShowUP(true);
+        }
         const speed = 0.3; // Adjust for how fast you want the heli to rise
         if (Math.abs(this.heli.pos.y - this.flyingHeigth) < speed) {
             this.heli.pos.y = this.flyingHeigth;
             this.heliGoingCruise = false;
+            this.building.setShowUP(false);
         } else if (this.heli.pos.y < this.flyingHeigth) {
             this.heli.pos.y += speed;
         } else if (this.heli.pos.y > this.flyingHeigth) {
@@ -250,16 +255,17 @@ export class MyScene extends CGFscene {
               this.heli.tilt = 0;
               atRot = true;
           }
-
+          this.building.setShowDown(true);
           // 4. Once facing forward, descend to base Y
           if (atXZ && atRot) {
               if (Math.abs(pos.y - base.y) > speed) {
-                  this.heli.pos.y += (pos.y < base.y ? speed : -speed);
+                  this.heli.pos.y += (pos.y < base.y ? 0.3 : -0.3);
               } else {
                   this.heli.pos.y = base.y;
                   this.heliReturning = false;
                   this.heli.flying = false;
                   this.heli.velocity = 0;
+                  this.building.setShowDown(false);
               }
           }
       }
