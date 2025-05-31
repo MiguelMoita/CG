@@ -28,8 +28,8 @@ export class MyHeli extends CGFobject {
     this.velocity = 0;
     this.hasWater = 0;
 
-    this.waterDrops = []; // Array to hold active water drops
-    this.dropRadius = 0.12; // Size of each drop
+    this.waterDrops = []; 
+    this.dropRadius = 0.12; 
     this.dropSpeed = 0.5;
 
     // Estado animável
@@ -78,6 +78,20 @@ export class MyHeli extends CGFobject {
     this.waterApp.setShininess(50);
     this.waterApp.setTexture(new CGFtexture(this.scene, "textures/waterTex.jpg"));
     this.waterApp.setTextureWrap("REPEAT", "REPEAT");
+
+    // Faixa branca
+    this.whiteApp = new CGFappearance(this.scene);
+    this.whiteApp.setAmbient(1, 1, 1, 1);
+    this.whiteApp.setDiffuse(1, 1, 1, 1);
+    this.whiteApp.setSpecular(0.8, 0.8, 0.8, 1);
+    this.whiteApp.setShininess(50);
+
+    // Vidro Azul
+    this.glassApp = new CGFappearance(this.scene);
+    this.glassApp.setAmbient(0.2, 0.4, 0.8, 0.5); // azul claro, alpha 0.5
+    this.glassApp.setDiffuse(0.2, 0.4, 0.8, 0.5);
+    this.glassApp.setSpecular(0.8, 0.8, 1.0, 0.5);
+    this.glassApp.setShininess(100);
   }
 
   turn(v) {
@@ -167,6 +181,22 @@ export class MyHeli extends CGFobject {
     this.cabin.display();
     this.scene.popMatrix();
 
+    // 1.1) Faixa branca
+    this.scene.pushMatrix();
+    this.scene.translate(0, 0.5, 0);
+    this.scene.scale(1.71, 0.1, 1.1); 
+    this.scene.rotate(Math.PI/2, 0, 1, 0); 
+    this.whiteApp.apply();
+    this.cabin.display();
+    this.scene.popMatrix();
+
+    // 1.6) Vidro azul translúcido
+  this.scene.pushMatrix();
+  this.scene.translate(0.5, 0.7, 0); // ligeiramente à frente
+  this.scene.scale(1.2, 0.7, 0.7); 
+  this.glassApp.apply();
+  this.cabin.display();
+  this.scene.popMatrix();
     // 2) Nariz cónico
     this.scene.pushMatrix();
     this.scene.translate(1.3,0.5,0);
