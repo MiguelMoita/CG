@@ -192,6 +192,7 @@ export class MyScene extends CGFscene {
 
   
   update(t) {
+    this.heli.hasWater = true;
     this.checkKeys();
     this.heli.update(t);
     this.forest.fireModel.update(t);

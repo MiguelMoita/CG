@@ -92,6 +92,10 @@ export class MyHeli extends CGFobject {
     this.glassApp.setDiffuse(0.2, 0.4, 0.8, 0.5);
     this.glassApp.setSpecular(0.8, 0.8, 1.0, 0.5);
     this.glassApp.setShininess(100);
+
+    this.woodApp = new CGFappearance(this.scene);
+    this.woodApp.setTexture(new CGFtexture(this.scene, "textures/wood.jpg"));
+    this.woodApp.setTextureWrap("REPEAT", "REPEAT");
   }
 
   turn(v) {
@@ -184,7 +188,7 @@ export class MyHeli extends CGFobject {
     // 1.1) Faixa branca
     this.scene.pushMatrix();
     this.scene.translate(0, 0.5, 0);
-    this.scene.scale(1.71, 0.1, 1.1); 
+    this.scene.scale(1.71, 0.1, 1.03); 
     this.scene.rotate(Math.PI/2, 0, 1, 0); 
     this.whiteApp.apply();
     this.cabin.display();
@@ -192,18 +196,10 @@ export class MyHeli extends CGFobject {
 
     // 1.2) Vidro azul translúcido
     this.scene.pushMatrix();
-    this.scene.translate(0.5, 0.7, 0); 
-    this.scene.scale(1.2, 0.7, 0.7); 
+    this.scene.translate(0.55, 0.7, 0); 
+    this.scene.scale(1.2, 0.7, 0.85); 
     this.glassApp.apply();
     this.cabin.display();
-    this.scene.popMatrix();
-    // 2) Nariz cónico
-    this.scene.pushMatrix();
-    this.scene.translate(1.3,0.5,0);
-    this.scene.rotate(-Math.PI/2,0,0,1);
-    this.scene.scale(0.3,0.3,0.6);
-    this.noseApp.apply();
-    //this.nose.display();
     this.scene.popMatrix();
 
     // 3) Cauda
@@ -281,7 +277,8 @@ export class MyHeli extends CGFobject {
       this.scene.pushMatrix();
       this.scene.translate(0,legY-1.6,0);
       this.scene.rotate(-Math.PI/2,1,0,0);
-      this.scene.scale(0.3, 0.3, 0.3);
+      this.scene.scale(0.3, 0.3, 0.6);
+      this.woodApp.apply();
       this.bucket.display();
       this.scene.popMatrix();
     }
@@ -311,7 +308,7 @@ export class MyHeli extends CGFobject {
     if (this.hasWater > 0) {
       this.scene.pushMatrix();
       this.waterApp.apply();
-      this.scene.translate(0, legY - 1.575, 0);
+      this.scene.translate(0, legY - 1.278, 0);
       this.scene.rotate(-Math.PI/2,1,0,0);
       this.scene.scale(0.26, 0.26, 0.28);
       this.water.display();
