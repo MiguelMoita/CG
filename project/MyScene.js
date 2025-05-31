@@ -194,6 +194,7 @@ export class MyScene extends CGFscene {
     this.checkKeys();
     this.heli.update(t);
     this.forest.fireModel.update(t);
+    this.terrain.update(t);
     
     const heliPos = this.heli.getPosition();
     const newTarget = vec3.create();
