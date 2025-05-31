@@ -131,6 +131,28 @@ export class MyBuilding extends CGFobject {
         this.showDown = show;
     }
 
+    setColor(r, g, b) {
+        this.material.setAmbient(0.2 *r, 0.2 *g, 0.2 *b, 1);
+        this.material.setDiffuse(0.7 *r, 0.7 *g, 0.7 *b, 1);
+        this.material.setSpecular(0.2 *r, 0.2*g, 0.2*b, 1);
+
+        this.whiteMaterial.setAmbient(0.2 *r, 0.2 *g, 0.2 *b, 1);
+        this.whiteMaterial.setDiffuse(0.7 *r, 0.7 *g, 0.7 *b, 1);
+        this.whiteMaterial.setSpecular(0.2 *r, 0.2*g, 0.2*b, 1);
+
+        this.h.setAmbient(0.2 *r, 0.2 *g, 0.2 *b, 1);
+        this.h.setDiffuse(0.7 *r, 0.7 *g, 0.7 *b, 1);
+        this.h.setSpecular(0.2 *r, 0.2*g, 0.2*b, 1);
+
+        this.up.setAmbient(0.2 *r, 0.2 *g, 0.2 *b, 1);
+        this.up.setDiffuse(0.7 *r, 0.7 *g, 0.7 *b, 1);
+        this.up.setSpecular(0.2 *r, 0.2*g, 0.2*b, 1);
+
+        this.down.setAmbient(0.2 *r, 0.2 *g, 0.2 *b, 1);
+        this.down.setDiffuse(0.7 *r, 0.7 *g, 0.7 *b, 1);
+        this.down.setSpecular(0.2 *r, 0.2*g, 0.2*b, 1);
+    }
+
     display() {
         const unitWidth = this.width / 3;
 
