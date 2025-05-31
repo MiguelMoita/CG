@@ -1,4 +1,4 @@
-import { CGFobject,CGFappearance } from "../lib/CGF.js";
+import { CGFobject,CGFappearance, CGFtexture } from "../lib/CGF.js";
 import { MyTree } from "./MyTree.js";
 import { MyFire } from "./MyFire.js";
 
@@ -10,15 +10,14 @@ export class MyForest extends CGFobject {
     this.size = size;
     this.fireProbability = fireProbability;
     this.fireModel = new MyFire(scene, 0, 0, 1);
+    this.materials();
     this.generateForest();
-
   }
 
 
   generateForest() {
     this.trees = [];
     const { scene, cols, rows, size,fireProbability } = this;
-    this.materials();
 
     // Define grid parameters
     const cellWidth = size / cols;
@@ -48,6 +47,9 @@ export class MyForest extends CGFobject {
         const canopyHeight = 1 + (layers - 1) * 0.6 + 0.7; 
         const fire = Math.random() < this.fireProbability;
 
+        const texIdx = Math.floor(Math.random() * this.treeTextures.length);
+        const colIdx = Math.floor(Math.random() * this.treeColors.length);
+
         this.trees.push({
           obj: tree,
           x: x,
@@ -57,6 +59,8 @@ export class MyForest extends CGFobject {
           tiltZ: tiltZ,
           angle: angle,
           fire: fire,
+          texture : this.treeTextures[texIdx],
+          color: this.treeColors[colIdx],
           canopyHeight,
           sides: sides
         });
@@ -84,6 +88,19 @@ export class MyForest extends CGFobject {
 
 
   materials() {
+
+            this.treeTextures = [
+                new CGFtexture(this.scene, "textures/leaves.jpg"),
+                new CGFtexture(this.scene, "textures/leaves.jpeg"),
+            ];
+            this.treeColors = [
+                [0.2, 0.6, 0.2], // dark green
+                [0.4, 0.8, 0.3], // light green
+                [0.8, 0.2, 0.2], // red-ish
+                [0.9, 0.8, 0.2],  // yellow-ish
+                [0.7, 0.5, 0.2]  // brownish
+            ];
+
             this.leavesMaterial = new CGFappearance(this.scene);
             this.leavesMaterial.setAmbient(0.1, 0.2, 0.1, 1);
             this.leavesMaterial.setDiffuse(0.5, 0.7, 0.5, 1);
@@ -113,6 +130,13 @@ export class MyForest extends CGFobject {
     for (let tree of this.trees) {
       this.scene.pushMatrix();
       this.scene.translate(tree.x, 0, tree.z);
+
+      tree.obj.leavesMaterial.setAmbient(0.1 * tree.color[0], 0.1 * tree.color[1], 0.1 * tree.color[2], 1);
+      tree.obj.leavesMaterial.setDiffuse(0.7 * tree.color[0], 0.7 * tree.color[1], 0.7 * tree.color[2], 1);
+      tree.obj.leavesMaterial.setSpecular(0.1, 0.1, 0.1, 1);
+      tree.obj.leavesMaterial.setShininess(10);
+      tree.obj.leavesMaterial.setTexture(tree.texture);
+
       this.scene.scale(tree.scale / 1.2, tree.scale, tree.scale / 1.2);
       this.scene.rotate(tree.angle, 1, 0, 0);
       tree.obj.display();
