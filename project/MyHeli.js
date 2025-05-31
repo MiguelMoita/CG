@@ -192,7 +192,7 @@ export class MyHeli extends CGFobject {
 
     // 1.6) Vidro azul translúcido
   this.scene.pushMatrix();
-  this.scene.translate(0.5, 0.7, 0); // ligeiramente à frente
+  this.scene.translate(0.5, 0.7, 0); 
   this.scene.scale(1.2, 0.7, 0.7); 
   this.glassApp.apply();
   this.cabin.display();
