@@ -24,7 +24,7 @@ void main() {
 
     // Só anima a água (zona preta da máscara)
     if (vMask < 0.5) {
-        vec4 filter = texture2D(uWaterMap, aTextureCoord + vec2(timeFactor * 0.05, 0.0));
+        vec4 filter = texture2D(uWaterMap, aTextureCoord + vec2(timeFactor * 0.2, 0.0));
         // Aumenta o fator para ver melhor a ondulação
         pos += aVertexNormal * normScale * (filter.b - 0.5) * 2.0;
     }

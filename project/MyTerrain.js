@@ -58,24 +58,15 @@ export class MyTerrain extends CGFobject {
         uWater: 1,
         uMask: 2,
         uWaterMap: 3,
-        normScale: 2,
+        normScale: 8,
         timeFactor: 0,
-      // parâmetros de onda (exemplo)
-      dir1:       [1,0,0],
-      wl1:        12.0,
-      wh1:        0.1,
-      sd1:        0.5,
-      ts1:        1.3,
-      dir2:       [0,1,0],
-      wl2:        9.0,
-      wh2:        0.06,
-      sd2:        0.6,
-      ts2:        0.7
     });
   }
 
+  
   update(t) {
-    this.shader.setUniformsValues({ timeFactor: t/1000 });
+    const realTime = (t+ this.timeOffset) / 50;
+    this.shader.setUniformsValues({ timeFactor: realTime/ 100 % 100 });
   }
 
   display() {
